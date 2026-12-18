@@ -1,0 +1,64 @@
+---
+// Blok case study: dane projektu + wyzwanie → rozwiązanie (decyzja + dlaczego) → efekt.
+interface Fact { k: string; v: string }
+interface Decision { decyzja: string; dlaczego: string }
+interface Props { facts: Fact[]; challenge: string; solution: Decision[]; outcome?: string; numbers?: { wartosc: string; opis: string }[] }
+const { facts, challenge, solution, outcome, numbers = [] } = Astro.props;
+---
+<article class="cs">
+  <dl class="cs__facts">
+    {facts.map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}
+  </dl>
+  <div class="cs__story">
+    <section>
+      <h2 class="cs__h">Z czym przyszedł klient</h2>
+      <p>{challenge}</p>
+    </section>
+    {solution.length > 0 && (
+      <section>
+        <h2 class="cs__h">Co zrobiliśmy</h2>
+        <ul class="cs__dec">
+          {solution.map((s) => (
+            <li><h3>{s.decyzja}</h3><p><span>Po co:</span> {s.dlaczego}</p></li>
+          ))}
+        </ul>
+      </section>
+    )}
+    {(outcome || numbers.length > 0) && (
+      <section class="cs__out">
+        <h2 class="cs__h">Co to dało</h2>
+        {numbers.length > 0 && (
+          <dl class="cs__nums">{numbers.map((n) => <div><dt>{n.wartosc}</dt><dd>{n.opis}</dd></div>)}</dl>
+        )}
+        {outcome && <p>{outcome}</p>}
+      </section>
+    )}
+  </div>
+</article>
+
+<style>
+  .cs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: var(--s-5); align-items: start; }
+  .cs__facts { display: grid; gap: 0; align-content: start; border-top: 1px solid var(--olive); position: sticky; top: 120px; }
+  .cs__facts div { padding: .85rem 0; border-bottom: 1px solid var(--line); display: grid; gap: .15rem; }
+  .cs__facts dt { font-size: var(--fs-label); color: var(--brass); font-weight: 500; }
+  .cs__facts dd { margin: 0; font-family: var(--serif); font-size: 1.3125rem; color: var(--olive); }
+  .cs__story { display: grid; gap: var(--s-6); }
+  .cs__h { font-size: var(--fs-h3); margin-bottom: var(--s-3); }
+  .cs__dec { list-style: none; padding: 0; border-top: 1px solid var(--olive); }
+  .cs__dec li { display: grid; gap: .35rem; padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
+  .cs__dec h3 { font-size: var(--fs-h4); }
+  .cs__dec p { font-size: 1rem; }
+  .cs__dec p span { font-weight: 600; color: var(--olive); }
+  .cs__out { background: var(--olive); color: var(--mist); padding: var(--s-5) var(--s-4); }
+  .cs__out .cs__h { color: var(--offwhite); }
+  .cs__out p { color: var(--offwhite); font-size: var(--fs-lead); line-height: 1.45; }
+  .cs__nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s-3); margin-bottom: var(--s-4); padding-bottom: var(--s-4); border-bottom: 1px solid var(--line-dark); }
+  .cs__nums dt { font-family: var(--serif); font-size: clamp(2.25rem, 1.6rem + 2vw, 3.25rem); color: var(--offwhite); line-height: 1; }
+  .cs__nums dd { margin: .4rem 0 0; font-size: var(--fs-small); }
+  @media (max-width: 860px) {
+    .cs { grid-template-columns: 1fr; }
+    /* na telefonie fakty w dwóch kolumnach: krócej, a każda para nadal czytelna */
+    .cs__facts { position: static; grid-template-columns: 1fr 1fr; column-gap: var(--s-3); }
+    .cs__facts dd { font-size: 1.125rem; }
+  }
+</style>

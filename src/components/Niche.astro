@@ -1,0 +1,22 @@
+---
+// Dowód specjalizacji: deklaracja niszy + referencja klienta (lista typów placówek jest w „Dla kogo projektujemy”).
+import Quote from './Quote.astro';
+import Przyklad from './Przyklad.astro';
+---
+<div class="niche">
+  <div>
+    <h2>Zajmujemy się tylko medycyną i&nbsp;beauty</h2>
+    <p class="niche__x">Nie robimy mieszkań, biur ani restauracji. Projektujemy tylko miejsca, w których odbywają się zabiegi, więc dobrze znamy ich potrzeby.</p>
+  </div>
+  <div class="niche__q">
+    <Przyklad text="Cytat przykładowy, do zastąpienia referencją klienta" />
+    <Quote quote="„Pierwszy raz architekt zapytał mnie, ile trwa zabieg i gdzie stoi asystentka. Odbiór przeszliśmy bez jednej poprawki.”" name="Imię Nazwisko" role="Właścicielka kliniki medycyny estetycznej" />
+  </div>
+</div>
+
+<style>
+  .niche { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s-6); align-items: start; }
+  .niche__x { margin-top: var(--s-3); }
+  .niche__q { padding-top: var(--s-2); display: grid; gap: var(--s-3); justify-items: start; }
+  @media (max-width: 900px) { .niche { grid-template-columns: 1fr; gap: var(--s-5); } }
+</style>

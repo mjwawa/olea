@@ -1,0 +1,33 @@
+---
+// Motyw tła: linie sygnetu (kontur kryształu i fasetki) w dużej skali, cienką kreską.
+// Krawędzie wychodzą lekko poza narożniki, jak w odręcznym szkicu architekta.
+// draw="scroll": rysują się w takt przewijania (skrypt w Base.astro),
+// draw="load": rysują się raz przy wczytaniu strony (hero). Style w global.css: .kr.
+// Sekcja-rodzic dostaje klasę has-kr. Stosujemy w hero i w pasku CTA nad stopką.
+interface Props { class?: string; tone?: 'olive' | 'mist'; side?: 'left' | 'right'; draw?: 'scroll' | 'load' }
+const { class: cls, tone = 'olive', side = 'right', draw = 'scroll' } = Astro.props;
+
+type P = [number, number];
+// Wierzchołki konturu sygnetu (te same co w SygnetWindow) i punkty fasetek
+const A: P = [552.42, 877.81], B: P = [714.95, 894.06], C: P = [833.87, 777.3];
+const D: P = [813.05, 452.47], E: P = [477.27, 228.62], F: P = [365.22, 605.33];
+const G: P = [640, 680];   // węzeł, w którym spotykają się fasetki
+const H: P = [703, 893];   // fasetka do dolnej krawędzi
+const I: P = [458, 740];   // fasetka do lewej krawędzi
+const J: P = [586, 530];   // fasetka do prawego narożnika
+const K: P = [809, 458];
+
+const OVER = 16; // o ile kreska wychodzi poza narożnik
+const seg = ([x1, y1]: P, [x2, y2]: P, over = OVER) => {
+  const dx = x2 - x1, dy = y2 - y1, l = Math.hypot(dx, dy);
+  const ux = (dx / l) * over, uy = (dy / l) * over;
+  return { x1: x1 - ux, y1: y1 - uy, x2: x2 + ux, y2: y2 + uy };
+};
+const lines = [
+  seg(E, D), seg(D, C), seg(C, B), seg(B, A), seg(A, F), seg(F, E),
+  seg(E, G, 0), seg(J, K, 0), seg(G, H, 0), seg(G, I, 0),
+];
+---
+<svg class:list={['kr', `kr--${tone}`, `kr--${side}`, `kr--${draw}`, cls]} viewBox="345 208 509 706" aria-hidden="true" focusable="false">
+  {lines.map((l, i) => <line {...l} pathLength="1" style={`--i:${i}`} />)}
+</svg>

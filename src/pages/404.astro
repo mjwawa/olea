@@ -1,0 +1,44 @@
+---
+// Strona 404. Na home.pl podpięta w public/.htaccess (ErrorDocument 404 /404.html).
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import Button from '../components/Button.astro';
+
+const links = [
+  { href: '/projektowanie-klinik-medycyny-estetycznej', name: 'Kliniki medycyny estetycznej' },
+  { href: '/projektowanie-prywatnych-placowek-medycznych', name: 'Prywatne placówki medyczne' },
+  { href: '/projektowanie-spa-beauty-wellness', name: 'SPA, beauty i wellness' },
+  { href: '/realizacje', name: 'Realizacje' },
+  { href: '/jak-pracujemy', name: 'Jak pracujemy' },
+];
+---
+<Base title="Nie ma takiej strony · Olea Studio" noindex>
+  <section class="wrap nf">
+    <Logo variant="vertical" size={120} class="nf__logo" />
+    <div class="nf__txt">
+      <h1>Nie ma takiej strony</h1>
+      <p class="lead">Adres mógł się zmienić albo zawiera literówkę. Sprawdź go albo przejdź do jednej z tych stron:</p>
+      <ul class="nf__links">
+        {links.map((l) => <li><a href={l.href}>{l.name}</a></li>)}
+      </ul>
+      <div class="nf__ctas">
+        <Button href="/">Strona główna</Button>
+        <Button href="/kontakt" variant="secondary">Umów konsultację</Button>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf { display: grid; grid-template-columns: auto 1fr; gap: var(--s-6); align-items: start; padding-block: var(--s-7) var(--s-5); }
+  .nf h1 { font-size: clamp(2.5rem, 1.6rem + 3.4vw, 4.5rem); }
+  .nf .lead { margin-top: var(--s-3); max-width: 44ch; }
+  .nf__links { list-style: none; padding: 0; margin-top: var(--s-4); max-width: 30rem; border-top: 1px solid var(--olive); }
+  .nf__links li { border-bottom: 1px solid var(--line); }
+  .nf__links a { display: block; padding: .8rem 0; text-decoration: none; color: var(--olive); font-family: var(--serif); font-size: 1.25rem; }
+  .nf__links a:hover { color: var(--brass); }
+  .nf__ctas { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-5); }
+  @media (max-width: 760px) {
+    .nf { grid-template-columns: 1fr; gap: var(--s-4); padding-top: var(--s-5); }
+  }
+</style>

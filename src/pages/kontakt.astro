@@ -1,0 +1,83 @@
+---
+// Kontakt — formularz kwalifikujący (olea_architektura_strony.html, sekcja 09).
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import QualifyForm from '../components/QualifyForm.astro';
+import Przyklad from '../components/Przyklad.astro';
+import { SITE } from '../data/site';
+
+// Co się dzieje po wysłaniu — realna kolejność, więc numerowana
+const next = [
+  { t: 'Czytamy Twoją wiadomość', d: 'Sprawdzamy, czy możemy realnie pomóc. Jeśli nie, napiszemy to wprost.' },
+  { t: 'Umawiamy konsultację', d: 'Odezwiemy się mailowo albo telefonicznie i zaproponujemy termin, online albo w Twoim lokalu.' },
+  { t: 'Konsultacja', d: 'Rozmawiamy o lokalu, zabiegach, zespole, terminie i budżecie. Jeśli masz rzut lokalu, weź go ze sobą.' },
+  { t: 'Dostajesz propozycję', d: 'Co dla Ciebie zrobimy i w jakim czasie. Wszystko, zanim cokolwiek podpiszesz.' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  url: `${SITE.url}/kontakt`,
+  about: { '@type': 'Organization', name: SITE.name, url: SITE.url, email: SITE.email, ...(SITE.phone ? { telephone: SITE.phone } : {}) },
+};
+---
+<Base
+  title="Kontakt · Umów konsultację · Olea Studio"
+  description="Opowiedz nam o swojej klinice: typ placówki, metraż, etap i termin otwarcia. Odezwiemy się, żeby umówić konsultację."
+  jsonLd={jsonLd}
+>
+  <PageHead
+    title="Opowiedz nam o swoim miejscu"
+    lead="Kilka odpowiedzi pomoże nam przygotować się do konsultacji. To zajmie około trzech minut."
+  />
+
+  <div class="sec wrap ct">
+    <QualifyForm />
+
+    <aside class="ct__aside" aria-label="Inne formy kontaktu i kolejne kroki">
+      <section class="ct__box">
+        <h2 class="ct__h">Wolisz napisać lub zadzwonić?</h2>
+        <ul class="ct__ch">
+          <li><span>E-mail</span><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          {SITE.phone && <li><span>Telefon</span><a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a></li>}
+          {SITE.linkedin && <li><span>LinkedIn</span><a href={SITE.linkedin} rel="noopener">Olea Studio</a></li>}
+          {SITE.instagram && <li><span>Instagram</span><a href={SITE.instagram} rel="noopener">@oleastudio</a></li>}
+        </ul>
+        {!SITE.phone && <Przyklad text="telefon i profile społecznościowe do uzupełnienia" />}
+        <p class="ct__b2b">Planujesz kilka placówek albo prowadzisz sieć? Napisz od razu, porozmawiamy razem z Ekspertem Klinicznym.</p>
+      </section>
+
+      <section class="ct__next">
+        <h2 class="ct__h">Co się dzieje po wysłaniu</h2>
+        <ol>
+          {next.map((n, i) => (
+            <li><span class="ct__n" aria-hidden="true">{i + 1}</span><div><h3>{n.t}</h3><p>{n.d}</p></div></li>
+          ))}
+        </ol>
+      </section>
+    </aside>
+  </div>
+</Base>
+
+<style>
+  .ct { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--s-6); align-items: start; padding-top: var(--s-5); }
+  .ct__aside { position: sticky; top: 110px; display: grid; gap: var(--s-4); }
+  .ct__h { font-size: var(--fs-h4); }
+  .ct__box { background: var(--olive); color: var(--mist); padding: var(--s-4); display: grid; gap: var(--s-2); justify-items: start; }
+  .ct__box .ct__h { color: var(--offwhite); }
+  .ct__ch { list-style: none; padding: 0; width: 100%; border-top: 1px solid var(--line-dark); }
+  .ct__ch li { display: grid; gap: .1rem; padding: .8rem 0; border-bottom: 1px solid var(--line-dark); }
+  .ct__ch span { font-size: var(--fs-label); color: var(--mist); }
+  .ct__ch a { color: var(--offwhite); font-family: var(--serif); font-size: 1.25rem; text-decoration: none; overflow-wrap: anywhere; }
+  .ct__ch a:hover { text-decoration: underline; }
+  .ct__b2b { font-size: var(--fs-small); color: var(--mist); }
+  .ct__next ol { list-style: none; padding: 0; margin-top: var(--s-2); border-top: 1px solid var(--olive); }
+  .ct__next li { display: grid; grid-template-columns: 36px 1fr; gap: var(--s-2); padding: var(--s-2) 0; border-bottom: 1px solid var(--line); }
+  .ct__n { width: 32px; height: 32px; border: 1px solid var(--olive); border-radius: var(--radius-pill); display: grid; place-items: center; font-family: var(--serif); color: var(--olive); }
+  .ct__next h3 { font-family: var(--sans); font-size: 1rem; font-weight: 600; color: var(--olive); }
+  .ct__next p { font-size: var(--fs-small); margin-top: .2rem; }
+  @media (max-width: 960px) {
+    .ct { grid-template-columns: 1fr; }
+    .ct__aside { position: static; }
+  }
+</style>

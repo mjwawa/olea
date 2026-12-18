@@ -1,0 +1,149 @@
+---
+// Linia prowadząca: wychodzi z elementu, który właśnie przeczytano (narożnik kryształu w hero
+// albo wstęp strony), i prowadzi wzrok do następnego kroku.
+// Ma tylko dwa odcinki, oba pod kątami z sygnetu:
+//   1. stromo w dół i w lewo (kąt lewej krawędzi sygnetu, E→F; startując z F jest jej przedłużeniem),
+//   2. łagodnie w lewo (kąt krótkiej fasetki, J→K) aż do górnej krawędzi celu.
+// Koniec linii idzie za linią czytania (60% wysokości okna), więc rysuje się w takt przewijania.
+// Geometria liczona w JS z położenia elementów, bo zależy od układu strony.
+// Na wąskich ekranach (układ jednokolumnowy) linia przecinałaby tekst, więc jej nie ma.
+// Kierunek (w lewo albo w prawo) wynika z położenia celu względem startu.
+interface Props {
+  from: string;        // selektor elementu startowego
+  fromPoint?: string;  // gdy start to svg kryształu: punkt w układzie viewBox, np. "365.22 605.33"
+  fromAt?: string;     // gdy start to zwykły element: ułamki jego szerokości i wysokości, np. "0.1 1"
+  to: string;          // selektor celu; kilka pasujących elementów = linia rozgałęzia się do każdego
+  toAt?: number;       // gdzie na górnej krawędzi celu kończy się linia (0–1 szerokości)
+  dot?: boolean;       // kropka na końcu (wyłączona, gdy cel sam jest punktem, np. kółko kroku)
+  trunk?: number;      // wspólny pionowy pień przed rozgałęzieniem (px), kształt „Y”
+  replaces?: string;   // element, którego górną kreskę linia zastępuje, gdy jest widoczna
+}
+const { from, fromPoint, fromAt = '0 1', to, toAt = 0.72, dot = true, trunk = 0, replaces } = Astro.props;
+---
+<svg class="lead" aria-hidden="true" focusable="false" data-from={from} data-from-pt={fromPoint} data-from-at={fromAt} data-to={to} data-to-at={toAt} data-dot={dot ? '1' : '0'} data-trunk={trunk} data-replaces={replaces}></svg>
+
+<style>
+  .lead { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; overflow: visible; display: none; }
+  .lead.is-on { display: block; }
+  .lead :global(.lead__l) { fill: none; stroke: var(--olive); stroke-width: 1.25; stroke-linecap: square; stroke-linejoin: miter; stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--p, 1)); }
+  :global(.lead-replaced) { border-top-color: transparent !important; }
+  .lead :global(.lead__dot) { fill: var(--rys-acc); opacity: var(--end, 1); transition: opacity .3s var(--ease); }
+</style>
+
+<script>
+  // kąty z sygnetu (tangensy): strome zejście E→F i łagodna fasetka J→K
+  const STEEP = 112 / 377;   // przesunięcie w poziomie na 1 px w dół
+  const SHALLOW = 72 / 223;  // spadek na 1 px w poziomie
+  const NS = 'http://www.w3.org/2000/svg';
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wide = matchMedia('(min-width: 861px)');
+
+  // Wejście po wczytaniu: to, co linia czytania już minęła, dorysowuje się płynnie (zamiast pojawić się od razu);
+  // linie mieszczące się w całości na pierwszym ekranie rysują się wtedy do końca
+  const INTRO_DELAY = 500, INTRO_MS = 1400;
+  const t0 = performance.now();
+  const intro = () => {
+    const x = Math.min(1, Math.max(0, (performance.now() - t0 - INTRO_DELAY) / INTRO_MS));
+    return 1 - Math.pow(1 - x, 3);
+  };
+
+  type Branch = { g: SVGGElement; path: SVGPathElement; dot: SVGCircleElement | null; dst: Element; y0: number; yM: number; y1: number; len1: number; len2: number; first: boolean };
+
+  for (const svg of document.querySelectorAll<SVGSVGElement>('svg.lead')) {
+    const host = svg.parentElement!;
+    const src = document.querySelector<Element>(svg.dataset.from!);
+    const dsts = [...document.querySelectorAll<Element>(svg.dataset.to!)];
+    const vb = svg.dataset.fromPt?.split(' ').map(Number);
+    const [fx, fy] = svg.dataset.fromAt!.split(' ').map(Number);
+    const at = Number(svg.dataset.toAt);
+    const trunk = Number(svg.dataset.trunk) || 0;
+    const replaced = svg.dataset.replaces ? document.querySelector(svg.dataset.replaces) : null;
+    if (!src || !dsts.length) continue;
+
+    // jedna gałąź na każdy cel: osobna ścieżka i kropka
+    const branches: Branch[] = dsts.map((dst) => {
+      const g = document.createElementNS(NS, 'g');
+      const path = document.createElementNS(NS, 'path');
+      path.setAttribute('class', 'lead__l');
+      path.setAttribute('pathLength', '1');
+      g.append(path);
+      let dot: SVGCircleElement | null = null;
+      if (svg.dataset.dot === '1') {
+        dot = document.createElementNS(NS, 'circle');
+        dot.setAttribute('class', 'lead__dot');
+        dot.setAttribute('r', '4');
+        g.append(dot);
+      }
+      svg.append(g);
+      return { g, path, dot, dst, y0: 0, yM: 0, y1: 0, len1: 0, len2: 0, first: false };
+    });
+
+    // punkt startu na ekranie: wierzchołek kryształu (viewBox) albo punkt na prostokącie elementu
+    const startPoint = () => {
+      if (vb && src instanceof SVGSVGElement) {
+        const ctm = src.getScreenCTM();
+        return ctm ? new DOMPoint(vb[0], vb[1]).matrixTransform(ctm) : null;
+      }
+      const r = src.getBoundingClientRect();
+      return { x: r.left + r.width * fx, y: r.top + r.height * fy + 12 };
+    };
+
+    const layout = () => {
+      svg.classList.toggle('is-on', wide.matches);
+      replaced?.classList.toggle('lead-replaced', wide.matches);
+      if (!wide.matches) return;
+      const base = host.getBoundingClientRect();
+      const pt = startPoint();
+      if (!pt) return;
+      const a0 = { x: pt.x - base.left, y: pt.y - base.top };
+      const a = { x: a0.x, y: a0.y + trunk };   // koniec pnia = punkt rozgałęzienia
+      const top = base.top + scrollY;
+      for (const b of branches) {
+        const r = b.dst.getBoundingClientRect();
+        const t = { x: r.left - base.left + r.width * at, y: r.top - base.top };
+        // kierunek do celu i punkt załamania: tyle stromego zejścia, żeby resztę pokonać łagodną fasetką
+        const dir = Math.sign(t.x - a.x) || -1;
+        const dx = Math.abs(t.x - a.x);
+        let s = (t.y - a.y - SHALLOW * dx) / (1 - STEEP * SHALLOW);
+        // cel prawie pod startem: strome zejście kończy się nad celem, ostatni odcinek pionowo
+        s = Math.min(Math.max(24, s), dx / STEEP);
+        const m = { x: a.x + dir * STEEP * s, y: a.y + s };
+        b.path.setAttribute('d', `M${a0.x} ${a0.y}L${a.x} ${a.y}L${m.x} ${m.y}L${t.x} ${t.y}`);
+        b.dot?.setAttribute('cx', String(t.x));
+        b.dot?.setAttribute('cy', String(t.y));
+        b.len1 = trunk + Math.hypot(a.x - m.x, a.y - m.y);
+        b.len2 = Math.hypot(m.x - t.x, m.y - t.y);
+        b.y0 = top + a0.y; b.yM = top + m.y; b.y1 = top + t.y;
+        // cała linia na pierwszym ekranie: rysuje się w całości przy wczytaniu, nie czeka na przewijanie
+        b.first = b.y1 <= innerHeight * 0.92;
+      }
+    };
+
+    const update = () => {
+      if (!wide.matches) return;
+      const k = intro();
+      // linia czytania: 60% wysokości okna, w układzie dokumentu
+      const read = scrollY + innerHeight * 0.6;
+      const part = (from: number, to: number) => to > from ? Math.min(1, Math.max(0, (read - from) / (to - from))) : Number(read >= to);
+      for (const b of branches) {
+        let p = still ? 1 : (part(b.y0, b.yM) * b.len1 + part(b.yM, b.y1) * b.len2) / (b.len1 + b.len2 || 1);
+        if (!still) p = b.first ? Math.max(p, k) : Math.min(p, k);
+        b.g.style.setProperty('--p', p.toFixed(4));
+        b.g.style.setProperty('--end', p >= 0.999 ? '1' : '0');
+      }
+      return k < 1;
+    };
+
+    let ticking = false;
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); } };
+    const onResize = () => { layout(); update(); };
+    const play = () => { if (update()) requestAnimationFrame(play); };
+    // obrazy i fonty zmieniają układ po wczytaniu, więc liczymy też po load
+    layout();
+    requestAnimationFrame(play);
+    addEventListener('load', onResize);
+    addEventListener('resize', onResize, { passive: true });
+    addEventListener('scroll', onScroll, { passive: true });
+    wide.addEventListener('change', onResize);
+  }
+</script>

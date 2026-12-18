@@ -1,0 +1,30 @@
+---
+// Strona po wysłaniu formularza. Zawsze noindex. Tu w Etapie E dojdzie zdarzenie konwersji GA4.
+import Base from '../layouts/Base.astro';
+import Sygnet from '../components/Sygnet.astro';
+import Button from '../components/Button.astro';
+---
+<Base title="Zgłoszenie wysłane · Olea Studio" noindex>
+  <section class="wrap ty">
+    <Sygnet class="ty__mark" />
+    <div>
+      <h1>Dziękujemy, mamy Twoją wiadomość</h1>
+      <p class="lead ty__lead">Potwierdzenie wysłaliśmy na Twój e-mail. Przeczytamy wszystko i odezwiemy się, żeby umówić konsultację.</p>
+      <p class="ty__tip">Masz rzut lokalu, zdjęcia albo moodboard? Przygotuj je na konsultację, bardzo nam pomogą.</p>
+      <div class="ty__ctas">
+        <Button href="/realizacje" variant="secondary">Zobacz realizacje</Button>
+        <Button href="/jak-pracujemy" variant="secondary">Jak pracujemy</Button>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ty { display: grid; grid-template-columns: auto 1fr; gap: var(--s-5); align-items: start; padding-block: var(--s-7) var(--s-5); }
+  .ty :global(.ty__mark) { width: 90px; height: auto; color: var(--olive); max-width: none; }
+  .ty h1 { font-size: clamp(2.5rem, 1.6rem + 3.4vw, 4.5rem); }
+  .ty__lead { margin-top: var(--s-3); max-width: 46ch; }
+  .ty__tip { margin-top: var(--s-3); font-size: var(--fs-small); max-width: 52ch; }
+  .ty__ctas { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-5); }
+  @media (max-width: 640px) { .ty { grid-template-columns: 1fr; padding-top: var(--s-5); } .ty :global(.ty__mark) { width: 56px; } }
+</style>

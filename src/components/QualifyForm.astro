@@ -1,0 +1,251 @@
+---
+// Formularz kwalifikujący. Wysyłka: /api/kontakt.php (home.pl), sukces → /dziekujemy.
+// Bez JS: zwykły POST, PHP przekierowuje. Z JS: walidacja na miejscu + wysyłka fetch.
+import { SITE } from '../data/site';
+const types = ['Klinika medycyny estetycznej', 'Prywatna placówka medyczna', 'Salon beauty, SPA lub wellness', 'Inny typ placówki'];
+const stages = ['Szukam lokalu', 'Mam lokal', 'Mam projekt, szukam wykonawcy', 'Rozbudowa lub kolejna lokalizacja'];
+const scopes = ['Projekt', 'Projekt i nadzór', 'Pod klucz', 'Jeszcze nie wiem'];
+---
+<form class="qf" method="post" action="/api/kontakt.php" novalidate data-email={SITE.email}>
+  <div class="qf__summary" role="alert" tabindex="-1" hidden>
+    <p class="qf__summary-h"></p>
+    <ul></ul>
+  </div>
+
+  <fieldset class="qf__set">
+    <legend class="qf__lg">Placówka</legend>
+    <div class="qf__field" data-field="typ">
+      <span class="qf__l" id="qf-type">Typ placówki</span>
+      <div class="qf__chips" role="radiogroup" aria-labelledby="qf-type" aria-describedby="err-typ" aria-required="true">
+        {types.map((t, i) => (
+          <label class="chip"><input type="radio" name="typ" value={t} id={i === 0 ? 'typ' : undefined} /><span>{t}</span></label>
+        ))}
+      </div>
+      <p class="qf__err" id="err-typ" hidden></p>
+    </div>
+    <div class="qf__row">
+      <div class="qf__field" data-field="metraz">
+        <label class="qf__l" for="metraz">Metraż</label>
+        <select id="metraz" name="metraz" required aria-describedby="err-metraz">
+          <option value="">Wybierz</option>
+          <option>do 100 m²</option><option>100–200 m²</option><option>200–400 m²</option><option>powyżej 400 m²</option>
+        </select>
+        <p class="qf__err" id="err-metraz" hidden></p>
+      </div>
+      <div class="qf__field">
+        <label class="qf__l" for="gabinety">Liczba gabinetów</label>
+        <input id="gabinety" type="number" name="gabinety" min="1" max="99" inputmode="numeric" />
+      </div>
+    </div>
+    <div class="qf__field">
+      <span class="qf__l" id="qf-stage">Na jakim etapie jesteś?</span>
+      <div class="qf__chips" role="radiogroup" aria-labelledby="qf-stage">
+        {stages.map((s) => <label class="chip"><input type="radio" name="etap" value={s} /><span>{s}</span></label>)}
+      </div>
+    </div>
+    <div class="qf__field" id="zakres">
+      <span class="qf__l" id="qf-scope">Ile chcesz nam powierzyć?</span>
+      <div class="qf__chips" role="radiogroup" aria-labelledby="qf-scope">
+        {scopes.map((s) => <label class="chip"><input type="radio" name="zakres" value={s} /><span>{s}</span></label>)}
+      </div>
+      <p class="qf__hint"><a href="/jak-pracujemy#h-zakres">Czym różnią się warianty</a></p>
+    </div>
+    <div class="qf__row">
+      <div class="qf__field">
+        <label class="qf__l" for="termin">Planowane otwarcie</label>
+        <select id="termin" name="termin">
+          <option value="">Wybierz</option>
+          <option>w ciągu 6 miesięcy</option><option>6–12 miesięcy</option><option>powyżej roku</option>
+        </select>
+      </div>
+      <div class="qf__field">
+        <label class="qf__l" for="budzet">Budżet inwestycji <em>(opcjonalnie)</em></label>
+        <select id="budzet" name="budzet">
+          <option value="">Wolę omówić na konsultacji</option>
+          <option>do 500 tys. zł</option><option>500 tys. – 1 mln zł</option><option>1–3 mln zł</option><option>powyżej 3 mln zł</option>
+        </select>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="qf__set">
+    <legend class="qf__lg">Kontakt</legend>
+    <div class="qf__row">
+      <div class="qf__field" data-field="imie">
+        <label class="qf__l" for="imie">Imię i nazwisko</label>
+        <input id="imie" name="imie" autocomplete="name" required maxlength="120" aria-describedby="err-imie" />
+        <p class="qf__err" id="err-imie" hidden></p>
+      </div>
+      <div class="qf__field">
+        <label class="qf__l" for="miasto">Miasto inwestycji</label>
+        <input id="miasto" name="miasto" autocomplete="address-level2" maxlength="80" />
+      </div>
+    </div>
+    <div class="qf__row">
+      <div class="qf__field" data-field="email">
+        <label class="qf__l" for="email">E-mail</label>
+        <input id="email" type="email" name="email" autocomplete="email" required maxlength="160" aria-describedby="err-email" />
+        <p class="qf__err" id="err-email" hidden></p>
+      </div>
+      <div class="qf__field">
+        <label class="qf__l" for="telefon">Telefon <em>(opcjonalnie)</em></label>
+        <input id="telefon" type="tel" name="telefon" autocomplete="tel" maxlength="30" />
+      </div>
+    </div>
+    <div class="qf__field">
+      <label class="qf__l" for="wiadomosc">Napisz kilka słów o projekcie</label>
+      <textarea id="wiadomosc" name="wiadomosc" rows="5" maxlength="3000" placeholder="Np. lokal na parterze kamienicy, chcemy mieć trzy gabinety i miejsce na laser."></textarea>
+    </div>
+    <div class="qf__hp" aria-hidden="true">
+      <label>Nie wypełniaj tego pola <input name="www" tabindex="-1" autocomplete="off" /></label>
+      <input type="hidden" name="t" value="" />
+    </div>
+    <div class="qf__field" data-field="zgoda">
+      <label class="qf__consent">
+        <input id="zgoda" type="checkbox" name="zgoda" value="tak" required aria-describedby="err-zgoda" />
+        <span>Zgadzam się na przetwarzanie moich danych w celu odpowiedzi na zgłoszenie. Szczegóły w <a href="/polityka-prywatnosci">polityce prywatności</a>.</span>
+      </label>
+      <p class="qf__err" id="err-zgoda" hidden></p>
+    </div>
+  </fieldset>
+
+  <div class="qf__submit">
+    <button type="submit" class="qf__btn">Wyślij zgłoszenie</button>
+    <p class="qf__after">Odezwiemy się, żeby umówić konsultację. Niczego nie podpisujesz.</p>
+  </div>
+  <p class="qf__fail" role="alert" hidden></p>
+</form>
+
+<script>
+  const MESSAGES: Record<string, (el: HTMLInputElement | HTMLSelectElement) => string | null> = {
+    typ: () => (document.querySelector('input[name="typ"]:checked') ? null : 'Wybierz typ placówki.'),
+    metraz: (el) => (el.value ? null : 'Wybierz metraż lokalu.'),
+    imie: (el) => (el.value.trim().length >= 2 ? null : 'Wpisz imię i nazwisko.'),
+    email: (el) => {
+      const v = el.value.trim();
+      if (!v) return 'Wpisz adres e-mail, np. imie@klinika.pl.';
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? null : 'Ten adres e-mail jest niepełny. Sprawdź, czy ma @ i domenę.';
+    },
+    zgoda: (el) => ((el as HTMLInputElement).checked ? null : 'Zaznacz zgodę, żebyśmy mogli odpowiedzieć na zgłoszenie.'),
+  };
+  const LABELS: Record<string, string> = { typ: 'Typ placówki', metraz: 'Metraż', imie: 'Imię i nazwisko', email: 'E-mail', zgoda: 'Zgoda na przetwarzanie danych' };
+
+  document.querySelectorAll<HTMLFormElement>('form.qf').forEach((form) => {
+    const started = Date.now();
+    (form.elements.namedItem('t') as HTMLInputElement).value = String(Math.floor(started / 1000));
+    // Wariant wybrany na stronie „Jak pracujemy” (/kontakt?zakres=…)
+    const zakres = new URLSearchParams(location.search).get('zakres');
+    if (zakres) form.querySelectorAll<HTMLInputElement>('input[name="zakres"]').forEach((r) => { if (r.value === zakres) r.checked = true; });
+    const summary = form.querySelector<HTMLElement>('.qf__summary')!;
+    const fail = form.querySelector<HTMLElement>('.qf__fail')!;
+    const btn = form.querySelector<HTMLButtonElement>('.qf__btn')!;
+
+    const check = (name: string) => {
+      const el = form.querySelector<HTMLInputElement>(`#${name}`)!;
+      const msg = MESSAGES[name](el);
+      const box = form.querySelector<HTMLElement>(`[data-field="${name}"]`)!;
+      const err = form.querySelector<HTMLElement>(`#err-${name}`)!;
+      box.classList.toggle('is-invalid', !!msg);
+      err.hidden = !msg;
+      err.textContent = msg ?? '';
+      const target = name === 'typ' ? box.querySelector('[role="radiogroup"]')! : el;
+      target.setAttribute('aria-invalid', String(!!msg));
+      return msg;
+    };
+
+    // Po pierwszej próbie wysłania błędy znikają na bieżąco
+    let tried = false;
+    form.addEventListener('change', (e) => {
+      if (!tried) return;
+      const t = e.target as HTMLInputElement;
+      const name = t.name in MESSAGES ? t.name : null;
+      if (name) check(name);
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      tried = true;
+      fail.hidden = true;
+      const errors = Object.keys(MESSAGES).filter((n) => check(n));
+      if (errors.length) {
+        summary.hidden = false;
+        summary.querySelector('.qf__summary-h')!.textContent =
+          errors.length === 1 ? 'Uzupełnij jedno pole, żeby wysłać zgłoszenie:' : `Uzupełnij ${errors.length} ${errors.length < 5 ? 'pola' : 'pól'}, żeby wysłać zgłoszenie:`;
+        summary.querySelector('ul')!.innerHTML = errors.map((n) => `<li><a href="#${n}">${LABELS[n]}</a></li>`).join('');
+        summary.focus();
+        return;
+      }
+      summary.hidden = true;
+      btn.disabled = true;
+      btn.textContent = 'Wysyłanie…';
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.ok) throw new Error(data?.error ?? String(res.status));
+        location.href = '/dziekujemy';
+      } catch {
+        const email = form.dataset.email;
+        fail.innerHTML = `Nie udało się wysłać zgłoszenia. Spróbuj ponownie za chwilę albo napisz na <a href="mailto:${email}">${email}</a>.`;
+        fail.hidden = false;
+        btn.disabled = false;
+        btn.textContent = 'Wyślij zgłoszenie';
+      }
+    });
+  });
+</script>
+
+<style>
+  .qf { display: grid; gap: var(--s-5); max-width: 760px; }
+  .qf__set { border: 0; padding: 0; display: grid; gap: var(--s-3); }
+  .qf__lg { font-family: var(--serif); font-size: var(--fs-h4); color: var(--olive); padding: 0 0 var(--s-1); border-bottom: 1px solid var(--olive); width: 100%; margin-bottom: var(--s-1); }
+  .qf__row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
+  .qf__field { display: grid; gap: .45rem; align-content: start; scroll-margin-top: 110px; }
+  .qf :is(input, select, textarea) { scroll-margin-top: 130px; }
+  .qf__l { font-size: var(--fs-small); font-weight: 500; color: var(--graphite); }
+  .qf__l em, .qf__hint { font-style: normal; font-weight: 400; opacity: .8; font-size: var(--fs-small); }
+  .qf input:not([type='radio']):not([type='checkbox']), .qf select, .qf textarea {
+    font: 400 1rem/1.4 var(--sans); color: var(--graphite);
+    background: transparent; border: 1px solid var(--line-strong); border-radius: var(--radius);
+    padding: .8rem .9rem; min-height: 48px; width: 100%;
+  }
+  .qf textarea { resize: vertical; }
+  .qf input:focus-visible, .qf select:focus-visible, .qf textarea:focus-visible { border-color: var(--olive); }
+
+  .qf__chips { display: flex; flex-wrap: wrap; gap: .5rem; border-radius: var(--radius); }
+  .chip { position: relative; }
+  .chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .chip span {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1em;
+    border: 1px solid var(--line-strong); border-radius: var(--radius-pill); font-size: .9375rem; cursor: pointer;
+    transition: background-color .15s var(--ease), border-color .15s var(--ease);
+  }
+  .chip:hover span { border-color: var(--olive); }
+  .chip input:checked + span { background: var(--olive); border-color: var(--olive); color: var(--offwhite); }
+  .chip input:focus-visible + span { box-shadow: var(--focus); }
+
+  /* Błędy: kolor z palety (mosiądz) + ikona + tekst, nie sam kolor */
+  .qf__err { font-size: var(--fs-small); font-weight: 500; color: var(--brass); display: flex; gap: .4rem; align-items: baseline; }
+  .qf__err::before { content: '!'; flex: none; display: inline-grid; place-items: center; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: var(--brass); color: var(--offwhite); font-size: .75rem; font-weight: 700; }
+  .is-invalid input:not([type='radio']):not([type='checkbox']), .is-invalid select { border-color: var(--brass); border-width: 2px; padding: calc(.8rem - 1px) calc(.9rem - 1px); }
+  .is-invalid .chip span { border-color: var(--brass); }
+  .qf__summary { scroll-margin-top: 110px; border: 2px solid var(--brass); padding: var(--s-3); background: var(--brass-12); }
+  .qf__summary:focus { outline: none; box-shadow: var(--focus); }
+  .qf__summary-h { font-weight: 600; color: var(--olive); }
+  .qf__summary ul { margin-top: var(--s-1); padding-left: 1.1em; }
+  .qf__fail { border-left: 2px solid var(--brass); padding: var(--s-2) var(--s-3); background: var(--brass-12); max-width: none; }
+
+  .qf__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .qf__consent { display: grid; grid-template-columns: 22px 1fr; gap: .75rem; font-size: var(--fs-small); align-items: start; }
+  .qf__consent input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--olive); }
+
+  .qf__submit { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); }
+  .qf__btn {
+    min-height: 52px; padding: 0 2em; border: 0; border-radius: var(--radius-pill);
+    background: var(--brass); color: var(--offwhite); font: 500 1rem/1 var(--sans); cursor: pointer;
+    transition: background-color .2s var(--ease);
+  }
+  .qf__btn:hover:not(:disabled) { background: var(--olive); }
+  .qf__btn:disabled { opacity: .7; cursor: progress; }
+  .qf__after { font-size: var(--fs-small); }
+  @media (max-width: 640px) { .qf__row { grid-template-columns: 1fr; } }
+</style>

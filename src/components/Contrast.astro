@@ -1,0 +1,42 @@
+---
+// Teza: ładne wnętrze musi też działać. Duże zdjęcie na całą szerokość,
+// tekst na pełnej oliwkowej karcie (bez gradientu, czytelny na każdym zdjęciu).
+import { img, srcset } from '../lib/img';
+// Docelowo szerokie ujęcie z oknem i drzewkiem po lewej (Canva MAHXsVJbMVI → zdjecia-zrodlowe/strona/dzialanie.jpg).
+// Dopóki go nie ma, pokazujemy gabinet konsultacyjny.
+const NOWE = '/img/strona/dzialanie-2000.webp';
+const SRC = img(NOWE) ? NOWE : '/img/realizacje/przyklad-klinika-estetyczna/konsultacje-2000.webp';
+const wide = SRC === NOWE;
+const alt = wide ? 'Wizualizacja: gabinet zabiegowy z oknem, drzewkiem oliwnym i oliwkową niszą' : 'Wizualizacja: gabinet konsultacyjny z lustrem i światłem dziennym';
+const src = img(SRC);
+const set = srcset(SRC);
+---
+<div class="ct">
+  {src
+    ? <div class="ct__frame"><img data-zoom class:list={['ct__img', { 'ct__img--wide': wide }]} src={src} srcset={set} sizes="100vw" alt={alt} loading="lazy" decoding="async" /></div>
+    : <div class="ct__img photo-ph" aria-hidden="true"></div>}
+  <div class="wrap ct__wrap">
+    <div class="ct__card">
+      <h2>Ładne wnętrze to za mało. Musi jeszcze działać</h2>
+      <p>Piękny gabinet, w którym laser nie ma gdzie stanąć, nie pomoże Ci w pracy. Pilnujemy jednego i drugiego.</p>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Karta nachodzi na górną krawędź zdjęcia: linia prowadząca z hero kończy się na niej, nad zdjęciem */
+  .ct { position: relative; }
+  .ct__frame { overflow: hidden; }
+  .ct__img { display: block; width: 100%; height: clamp(520px, 74vh, 780px); object-fit: cover; object-position: center 40%; }
+  .ct__img--wide { object-position: 60% center; }
+  .ct__wrap { position: absolute; left: 0; right: 0; top: 0; transform: translateY(-38%); }
+  .ct__card { max-width: 30rem; margin-left: clamp(0px, 8vw, 9rem); background: var(--olive); color: var(--mist); padding: var(--s-5); border-radius: var(--radius); }
+  .ct__card h2 { color: var(--offwhite); font-size: clamp(2rem, 1.4rem + 2vw, 3rem); line-height: 1.04; }
+  .ct__card p { margin-top: var(--s-3); font-size: var(--fs-lead); line-height: 1.5; color: var(--mist); }
+  @media (max-width: 760px) {
+    .ct__img { height: auto; aspect-ratio: 4 / 3; }
+    .ct__img--wide { object-position: 75% center; }
+    .ct__wrap { position: relative; transform: none; margin-top: calc(var(--s-5) * -1); z-index: 1; }
+    .ct__card { margin-left: 0; padding: var(--s-4) var(--s-3); }
+  }
+</style>

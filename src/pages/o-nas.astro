@@ -1,0 +1,172 @@
+---
+// O nas / Duet — struktura wg olea_architektura_strony.html, sekcja 03.
+// Cel: udowodnić „Verified by Practitioners”. Imiona, zdjęcia i CV kliniczne do uzupełnienia.
+import DrzewoOliwne from '../components/rysunki/DrzewoOliwne.astro';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Person from '../components/Person.astro';
+import DuoFlow from '../components/DuoFlow.astro';
+import Values from '../components/Values.astro';
+import Przyklad from '../components/Przyklad.astro';
+import CtaBand from '../components/CtaBand.astro';
+import PhotoBand from '../components/PhotoBand.astro';
+import { img } from '../lib/img';
+import { SITE } from '../data/site';
+
+// Oś doświadczenia klinicznego — PRZYKŁADOWA struktura, do podmiany na prawdziwe CV.
+const clinicalCv = [
+  { years: '20XX–20XX', role: 'Rola operacyjna', place: 'Typ placówki, skala (np. klinika medycyny estetycznej, 4 gabinety)' },
+  { years: '20XX–20XX', role: 'Rola operacyjna', place: 'Typ placówki, skala' },
+  { years: '20XX–20XX', role: 'Rola operacyjna', place: 'Typ placówki, skala' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'O nas · Olea Studio',
+  url: `${SITE.url}/o-nas`,
+  about: { '@type': 'Organization', name: SITE.name, url: SITE.url, slogan: SITE.claim },
+};
+// Pas zdjęcia przed „Jak działa duet”: szerokie ujęcie kliniki (Canva → zdjecia-zrodlowe/strona/klinika-recepcja.jpg).
+// Dopóki pliku nie ma, zostaje dotychczasowy detal.
+const BAND_NEW = '/img/strona/klinika-recepcja-2000.webp';
+const band = img(BAND_NEW)
+  ? { src: BAND_NEW, alt: 'Wizualizacja: recepcja i poczekalnia kliniki z oliwkową ścianą, w głębi korytarz do gabinetu zabiegowego' }
+  : { src: '/img/strona/detal-dab-2000.webp', alt: 'Wizualizacja: dębowa zabudowa z mosiężnym uchwytem przy oliwkowej ścianie' };
+---
+<Base
+  title="O nas · Projektant i Ekspert Kliniczny · Olea Studio"
+  description="Olea Studio to duet: projektant i Ekspert Kliniczny z doświadczeniem operacyjnym wewnątrz klinik. Każdy projekt kliniki przechodzi przez ręce obojga."
+  jsonLd={jsonLd}
+>
+  <!-- „Każdy projekt przechodzi przez ręce obojga”: linia ze wstępu rozwidla się do obu stron duetu -->
+
+  <PageHead
+    title="Znamy klinikę od środka. Projektujemy ją od zewnątrz"
+    lead="Olea Studio to dwie osoby. Jedna przez lata pracowała w klinikach, druga projektuje wnętrza. Każdy projekt przechodzi przez ręce obojga, zawsze."
+  >
+    <dl class="sides">
+      <div>
+        <dt>Od środka</dt>
+        <dd>Jak przebiegają zabiegi, gdzie stoi asystentka, którędy chodzą pacjenci i co ich stresuje.</dd>
+      </div>
+      <div>
+        <dt>Od zewnątrz</dt>
+        <dd>Jak wnętrze wygląda, jak pokazuje Twoją markę i jak czuje się w nim pacjent.</dd>
+      </div>
+    </dl>
+  </PageHead>
+
+  <section class="sec wrap">
+    <Person id="ekspert" side="Od środka" role="Ekspert Kliniczny" name="Imię Nazwisko" example>
+      <p class="lead">Wie, jak wygląda dzień pracy w klinice. Z doświadczenia, a nie z podręczników.</p>
+      <p>Organizacja gabinetów, praca zespołu, przygotowanie placówek do kontroli: to codzienność z wielu lat w klinikach. W Olea Studio sprawdza każdy projekt, zanim go zobaczysz, i może go zatrzymać, jeśli coś się nie zgadza.</p>
+      <div class="cv">
+        <h3 class="cv__h">Doświadczenie kliniczne <Przyklad text="struktura przykładowa" /></h3>
+        <ol class="cv__list" reversed>
+          {clinicalCv.map((c) => (
+            <li><span class="cv__y">{c.years}</span><span class="cv__r">{c.role}</span><span class="cv__p">{c.place}</span></li>
+          ))}
+        </ol>
+        <p class="cv__note">To doświadczenie z pracy w klinikach, a nie lista projektów.</p>
+      </div>
+    </Person>
+  </section>
+
+  <section class="sec wrap">
+    <Person id="projektant" side="Od zewnątrz" role="Projektant" name="Imię Nazwisko" example reverse>
+      <p class="lead">Projektuje wnętrza, które pacjenci rozpoznają na zdjęciach i do których chętnie wracają.</p>
+      <p>Odpowiada za pomysł na wnętrze, materiały i detale. Zaczyna od tego, co ustalamy z Ekspertem Klinicznym, więc wygląd nigdy nie przeszkadza w pracy.</p>
+      <ul class="skills">
+        <li>Pomysł na wnętrze i Twoją markę w przestrzeni</li>
+        <li>Rysunki do budowy i materiały, które wytrzymają dezynfekcję</li>
+        <li>Cała wizyta pacjenta: od wejścia po wyjście</li>
+        <li>Nadzór nad budową</li>
+      </ul>
+    </Person>
+  </section>
+
+  <PhotoBand src={band.src} alt={band.alt} />
+
+  <section class="sec tint" aria-labelledby="h-duet">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 id="h-duet">Jak działa duet w projekcie</h2>
+      </div>
+      <p class="intro">Ekspert Kliniczny nie ogląda projektu dopiero na końcu. Pracuje razem z projektantem od pierwszego dnia, a w trzech momentach projekt nie idzie dalej bez jego zgody.</p>
+      <DuoFlow />
+    </div>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="h-wartosci">
+    <div class="sec__head">
+      <h2 id="h-wartosci">Nasze zasady</h2>
+    </div>
+    <p class="intro">Pięć zasad, którymi kierujemy się, gdy trzeba podjąć trudną decyzję.</p>
+    <Values />
+  </section>
+
+  <section class="sec wrap name" aria-labelledby="h-nazwa">
+    <div class="name__fig">
+      <!-- Drzewo stoi na kresce nad słowem „Olea”: kreska jest jego linią gruntu -->
+      <DrzewoOliwne class="name__tree" />
+      <div class="name__word" aria-hidden="true">
+        <span class="name__olea">Olea</span>
+        <span class="name__lat">łac. drzewo oliwne</span>
+      </div>
+    </div>
+    <div class="name__txt">
+      <h2 id="h-nazwa">Skąd nazwa Olea</h2>
+      <p class="lead">Olea to łacińska nazwa drzewa oliwnego. Od tysięcy lat oliwka jest symbolem czystości, uzdrawiania i trwałego pokoju.</p>
+      <p>To dokładnie to, czego szukają pacjenci w dobrze zaprojektowanym miejscu: czystości, poczucia, że są w dobrych rękach, i spokoju. Drzewo oliwne rośnie powoli i żyje setki lat. Chcemy, żeby nasze wnętrza też służyły długo.</p>
+      <ul class="name__sym">
+        <li>Czystość</li>
+        <li>Uzdrawianie</li>
+        <li>Trwały pokój</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="sec">
+    <CtaBand />
+  </div>
+</Base>
+
+<style>
+  .sides { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); margin-top: var(--s-6); max-width: 56rem; border-top: 1px solid var(--olive); padding-top: var(--s-3); }
+  .sides dt { font-family: var(--serif); font-style: italic; font-size: 1.375rem; color: var(--brass); }
+  .sides dd { margin: var(--s-1) 0 0; max-width: 40ch; }
+
+  .cv { margin-top: var(--s-3); }
+  .cv__h { font-size: var(--fs-h4); display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+  .cv__list { list-style: none; padding: 0; margin-top: var(--s-2); border-top: 1px solid var(--olive); }
+  .cv__list li { display: grid; grid-template-columns: 8rem 1fr; gap: .15rem var(--s-3); padding: .9rem 0; border-bottom: 1px solid var(--line); }
+  .cv__y { grid-row: span 2; font-family: var(--serif); font-size: 1.125rem; color: var(--olive); }
+  .cv__r { font-weight: 500; }
+  .cv__p { font-size: var(--fs-small); }
+  .cv__note { margin-top: var(--s-2); font-size: var(--fs-small); color: var(--olive); }
+
+  .skills { list-style: none; padding: 0; border-top: 1px solid var(--olive); margin-top: var(--s-1); }
+  .skills li { padding: .8rem 0; border-bottom: 1px solid var(--line); font-family: var(--serif); font-size: 1.1875rem; color: var(--olive); }
+
+  .intro { margin: calc(var(--s-3) * -1) 0 var(--s-5); max-width: 60ch; }
+
+  .name { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-6); align-items: start; }
+  .name__fig :global(.name__tree) { max-width: 300px; margin: 0 auto -1px; }
+  .name__word { border-top: 1px solid var(--olive); padding-top: var(--s-3); }
+  .name__olea { display: block; font-family: var(--serif); font-weight: 700; letter-spacing: .04em; font-size: clamp(4rem, 2.5rem + 6vw, 8rem); line-height: .9; color: var(--olive); }
+  .name__lat { display: block; margin-top: var(--s-2); font-family: var(--serif); font-style: italic; font-size: 1.25rem; color: var(--brass); }
+  .name__txt .lead { margin-top: var(--s-3); }
+  .name__txt p + p { margin-top: var(--s-2); }
+  .name__sym { list-style: none; padding: 0; margin-top: var(--s-4); display: flex; flex-wrap: wrap; border-top: 1px solid var(--olive); }
+  .name__sym li { padding: var(--s-2) var(--s-4) 0 0; margin-right: var(--s-4); font-family: var(--serif); font-size: var(--fs-h4); color: var(--olive); }
+  .name__sym li + li { padding-left: var(--s-4); border-left: 1px solid var(--line); }
+  @media (max-width: 860px) { .name { grid-template-columns: 1fr; gap: var(--s-3); } .name__fig :global(.name__tree) { max-width: 240px; } }
+  @media (max-width: 520px) { .name__sym { flex-direction: column; } .name__sym li, .name__sym li + li { padding: var(--s-1) 0; margin: 0; border-left: 0; } }
+
+  @media (max-width: 760px) {
+    .sides { grid-template-columns: 1fr; gap: var(--s-3); }
+    .cv__list li { grid-template-columns: 1fr; }
+    .cv__y { grid-row: auto; }
+  }
+</style>

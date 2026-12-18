@@ -1,0 +1,190 @@
+---
+// Wzornik komponentów do akceptacji. Nie trafia do sitemap (noindex).
+// Dane realizacji, cytat i artykuły są PRZYKŁADOWE — do podmiany na prawdziwe.
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import Button from '../components/Button.astro';
+import Claim from '../components/Claim.astro';
+import Hero from '../components/Hero.astro';
+import Pillars from '../components/Pillars.astro';
+import SegmentGates from '../components/SegmentGates.astro';
+import ProjectTile from '../components/ProjectTile.astro';
+import CaseStudy from '../components/CaseStudy.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import Quote from '../components/Quote.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import QualifyForm from '../components/QualifyForm.astro';
+import { PROCES as steps } from '../data/oferta';
+
+const colors = [
+  { name: 'Olive', hex: '#1F3D2E', use: 'Nagłówki, logo, ciemne bloki', dark: true },
+  { name: 'Graphite', hex: '#262624', use: 'Tekst', dark: true },
+  { name: 'Off-white', hex: '#F6F5F0', use: 'Tło, ok. 80% powierzchni' },
+  { name: 'Mist', hex: '#DDE3DC', use: 'Linie, tła pomocnicze, akcent na olive' },
+  { name: 'Brass', hex: '#86683E', use: 'CTA, linki, etykiety. Tylko na jasnym tle', dark: true },
+];
+---
+<Base title="Wzornik komponentów · Olea Studio" noindex>
+  <div class="sg-intro wrap">
+    <p class="label">Etap A · do akceptacji</p>
+    <h1 class="sg-h1">Wzornik komponentów</h1>
+    <p class="lead">Wszystkie elementy strony w jednym miejscu, w kolejności użycia. Dane realizacji, cytat i artykuły są przykładowe i zostaną zastąpione prawdziwymi.</p>
+  </div>
+
+  <section class="sg wrap" aria-labelledby="sg-logo">
+    <h2 id="sg-logo" class="sg__h">Logo</h2>
+    <div class="sg-logos">
+      <div class="sg-logo"><Logo size={64} /><p>Poziome, header</p></div>
+      <div class="sg-logo"><Logo variant="vertical" size={110} /><p>Pionowe, stopka i 404</p></div>
+      <div class="sg-logo on-dark"><Logo variant="vertical" tone="light" size={110} /><p>Negatyw</p></div>
+      <div class="sg-logo"><Logo variant="mark" size={64} /><p>Sam sygnet, favicon</p></div>
+    </div>
+  </section>
+
+  <section class="sg wrap" aria-labelledby="sg-col">
+    <h2 id="sg-col" class="sg__h">Kolory</h2>
+    <ul class="sg-sw">
+      {colors.map((c) => (
+        <li>
+          <span class="sg-sw__chip" style={`background:${c.hex}`}></span>
+          <span class="sg-sw__name">{c.name}</span>
+          <code>{c.hex}</code>
+          <span class="sg-sw__use">{c.use}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="sg wrap" aria-labelledby="sg-type">
+    <h2 id="sg-type" class="sg__h">Typografia</h2>
+    <div class="sg-type">
+      <div><code>H1 · Cardo 84</code><p class="sg-t1">Kliniki, do których pacjenci wracają</p></div>
+      <div><code>H2 · Cardo 50</code><p class="sg-t2">Projektujemy od procedury do detalu</p></div>
+      <div><code>H3 · Cardo 32</code><p class="sg-t3">Spokój formalny</p></div>
+      <div><code>Cytat · Cardo italic</code><Claim class="sg-tq" /></div>
+      <div><code>Lead · Inter 21</code><p class="lead">Każdy projekt poprzedza audyt operacyjny prowadzony przez Eksperta Klinicznego.</p></div>
+      <div><code>Tekst · Inter 17 / 1.62</code><p>Projektujemy przestrzenie, w których kliniki stają się markami, a pacjenci wracają. Układ wynika z procedur zabiegowych, materiały spełniają wymogi sanepidu, a ścieżka pacjenta jest zaplanowana od progu do wyjścia.</p></div>
+      <div><code>Etykieta · Inter 14, mosiądz</code><p class="label">Klinika medycyny estetycznej</p></div>
+    </div>
+  </section>
+
+  <section class="sg wrap" aria-labelledby="sg-btn">
+    <h2 id="sg-btn" class="sg__h">Przyciski i linki</h2>
+    <div class="sg-btns">
+      <Button href="#">Umów konsultację</Button>
+      <Button href="#" variant="secondary">Zobacz realizacje</Button>
+      <a href="#">Link w tekście</a>
+    </div>
+    <div class="sg-btns on-dark sg-pad">
+      <Button href="#" variant="light">Umów konsultację</Button>
+      <a href="#">Link na ciemnym tle</a>
+    </div>
+  </section>
+
+  <div class="sg-cap wrap"><h2 class="sg__h">Hero strony głównej</h2><p>Motyw przewodni: zdjęcie realizacji widoczne przez sygnet. Do czasu sesji kreskowanie.</p></div>
+  <Hero
+    title="Projektujemy kliniki, do których pacjenci wracają"
+    lead="Architektura wnętrz dla klinik medycyny estetycznej, prywatnych placówek medycznych oraz salonów beauty, SPA i wellness. Każdy projekt sprawdza Ekspert Kliniczny, zanim trafi na budowę."
+  />
+
+  <section class="sg wrap" aria-labelledby="sg-pil">
+    <h2 id="sg-pil" class="sg__h">Filary podejścia</h2>
+    <Pillars />
+  </section>
+
+  <section class="sg wrap" aria-labelledby="sg-gate">
+    <h2 id="sg-gate" class="sg__h">Bramki segmentów</h2>
+    <SegmentGates />
+  </section>
+
+  <section class="sg wrap" aria-labelledby="sg-tile">
+    <h2 id="sg-tile" class="sg__h">Kafle realizacji <span>(przykładowe dane)</span></h2>
+    <div class="sg-tiles">
+      <ProjectTile href="#" type="Medycyna estetyczna" title="Klinika, 140 m²" challenge="Trzy gabinety zabiegowe i laser w lokalu po sklepie, bez możliwości zmiany pionów." />
+      <ProjectTile href="#" type="Placówka medyczna" title="Gabinet ginekologiczny, 95 m²" challenge="Dyskretna ścieżka pacjentki i projekt powtarzalny w drugiej lokalizacji." />
+      <ProjectTile href="#" type="SPA, beauty i wellness" title="Day spa, 320 m²" challenge="Strefa relaksu premium spełniająca wymogi sanitarne." />
+    </div>
+  </section>
+
+  <section class="sg wrap" aria-labelledby="sg-cs">
+    <h2 id="sg-cs" class="sg__h">Blok case study <span>(przykładowe dane)</span></h2>
+    <CaseStudy
+      facts={[{ k: 'Typ', v: 'Klinika medycyny estetycznej' }, { k: 'Metraż', v: '140 m²' }, { k: 'Gabinety', v: '3 + strefa laserowa' }, { k: 'Zakres', v: 'Projekt + nadzór autorski' }, { k: 'Miasto', v: 'Kraków' }]}
+      challenge="Lokal po sklepie z jednym pionem kanalizacyjnym, a właścicielka chciała trzech gabinetów zabiegowych i osobnej strefy dla lasera."
+      solution={[{ decyzja: 'Gabinety ułożone wokół istniejącego pionu', dlaczego: 'Umywalka po właściwej stronie fotela bez kucia stropu.' }, { decyzja: 'Strefa laserowa zaplanowana przed wyborem urządzenia', dlaczego: 'Zakup nie wymusił przeróbek.' }]}
+      numbers={[{ wartosc: '0', opis: 'uwag przy odbiorze' }, { wartosc: '14 tyg.', opis: 'od umowy do otwarcia' }]}
+      outcome="Odbiór sanepidu bez uwag za pierwszym podejściem, otwarcie zgodnie z harmonogramem."
+    />
+  </section>
+
+  <section class="sg wrap" aria-labelledby="sg-proc">
+    <h2 id="sg-proc" class="sg__h">Proces (Jak pracujemy)</h2>
+    <ProcessSteps steps={steps} />
+  </section>
+
+  <section class="sg wrap" aria-labelledby="sg-q">
+    <h2 id="sg-q" class="sg__h">Referencja <span>(cytat przykładowy)</span></h2>
+    <Quote quote="„Pierwszy raz architekt zapytał mnie, ile trwa zabieg i gdzie stoi asystentka. Odbiór przeszliśmy bez jednej poprawki.”" name="Imię Nazwisko" role="Właścicielka kliniki medycyny estetycznej" />
+  </section>
+
+  <section class="sg wrap" aria-labelledby="sg-art">
+    <h2 id="sg-art" class="sg__h">Karty artykułów <span>(Etap 2)</span></h2>
+    <div class="sg-tiles">
+      <ArticleCard href="#" category="Sanepid" title="Odbiór sanepidu bez poprawek: co zaplanować przed projektem" excerpt="Pięć decyzji, które trzeba podjąć, zanim architekt narysuje pierwszą ścianę." date="12 listopada 2026" expert />
+      <ArticleCard href="#" category="Biznes kliniki" title="Ile kosztuje źle zaprojektowany gabinet zabiegowy" excerpt="Kolizje sprzętowe i przeróbki po otwarciu, policzone w złotówkach i dniach przestoju." date="28 października 2026" />
+      <ArticleCard href="#" category="Patient experience" title="Poczekalnia, która nie wygląda jak poczekalnia" excerpt="Jak ścieżka pacjenta zmienia układ recepcji i strefy oczekiwania." date="14 października 2026" />
+    </div>
+  </section>
+
+  <div class="sg-cap wrap"><h2 class="sg__h">Pasek CTA</h2></div>
+  <CtaBand />
+
+  <section class="sg wrap" aria-labelledby="sg-form">
+    <h2 id="sg-form" class="sg__h">Formularz kwalifikujący</h2>
+    <QualifyForm />
+  </section>
+</Base>
+
+<style>
+  .sg-intro { padding: var(--s-6) var(--gutter) var(--s-4); }
+  .sg-h1 { margin-top: var(--s-2); }
+  .sg-intro .lead { margin-top: var(--s-3); }
+  .sg { padding-block: var(--s-6); border-top: 1px solid var(--line); }
+  .sg-cap { padding-block: var(--s-6) var(--s-4); border-top: 1px solid var(--line); }
+  .sg-cap p { margin-top: var(--s-1); font-size: var(--fs-small); }
+  .sg__h { font: 600 var(--fs-small)/1.3 var(--sans); color: var(--graphite); margin-bottom: var(--s-4); }
+  .sg-cap .sg__h { margin-bottom: 0; }
+  .sg__h span { font-weight: 400; color: var(--brass); }
+  code { font-family: var(--sans); font-size: var(--fs-label); color: var(--brass); }
+
+  .sg-logos { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-2); }
+  .sg-logo { border: 1px solid var(--line); min-height: 260px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-3); padding: var(--s-3); }
+  .sg-logo p { font-size: var(--fs-label); }
+  .sg-logo.on-dark { border-color: var(--olive); }
+
+  .sg-sw { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--s-2); }
+  .sg-sw li { display: grid; gap: .25rem; font-size: var(--fs-small); }
+  .sg-sw__chip { aspect-ratio: 4 / 3; border: 1px solid var(--line); margin-bottom: var(--s-1); }
+  .sg-sw__name { font-family: var(--serif); font-size: 1.25rem; color: var(--olive); }
+  .sg-sw__use { font-size: var(--fs-label); }
+
+  .sg-type { display: grid; gap: var(--s-4); }
+  .sg-type > div { display: grid; grid-template-columns: 200px 1fr; gap: var(--s-3); align-items: baseline; }
+  .sg-t1 { font-family: var(--serif); font-size: var(--fs-h1); line-height: var(--lh-tight); color: var(--olive); max-width: 16ch; }
+  .sg-t2 { font-family: var(--serif); font-size: var(--fs-h2); line-height: 1.08; color: var(--olive); }
+  .sg-t3 { font-family: var(--serif); font-size: var(--fs-h3); color: var(--olive); }
+  .sg-type :global(.sg-tq) { font-size: clamp(1.375rem, 1.1rem + 1vw, 1.75rem); line-height: 1.3; color: var(--olive); }
+
+  .sg-btns { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
+  .sg-pad { margin-top: var(--s-3); padding: var(--s-4); }
+
+  .sg-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-4); }
+
+  @media (max-width: 860px) {
+    .sg-logos { grid-template-columns: 1fr 1fr; }
+    .sg-sw { grid-template-columns: repeat(2, 1fr); }
+    .sg-type > div { grid-template-columns: 1fr; gap: var(--s-1); }
+    .sg-tiles { grid-template-columns: 1fr; gap: var(--s-5); }
+  }
+</style>

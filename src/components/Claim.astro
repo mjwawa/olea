@@ -1,0 +1,12 @@
+---
+// USP zawsze w dwóch liniach: „Designed by Artists,” / „Verified by Practitioners.”
+// Typografię (rozmiar, kolor) ustawia rodzic przez `class`.
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+<p class:list={['claim', cls]}><span>Designed by Artists,</span> <span>Verified by Practitioners.</span></p>
+
+<style>
+  .claim { font-family: var(--serif); font-style: italic; max-width: none; }
+  .claim span { display: block; white-space: nowrap; }
+</style>

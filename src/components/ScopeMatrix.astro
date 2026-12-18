@@ -1,0 +1,94 @@
+---
+// Warianty współpracy jako trzy karty. Każdy kolejny zawiera poprzedni,
+// więc karta pokazuje tylko to, co dochodzi, plus usługi za dopłatą.
+// Dane z src/data/oferta.ts (TIERY, USLUGI).
+import { TIERY, USLUGI } from '../data/oferta';
+
+const cards = TIERY.map((t, i) => ({
+  ...t,
+  prev: i > 0 ? TIERY[i - 1].name : null,
+  // nowe w tym wariancie: w cenie tutaj, a w poprzednim nie
+  added: USLUGI.filter((u) => u.cells[i] === 'tak' && (i === 0 || u.cells[i - 1] !== 'tak')),
+  extra: USLUGI.filter((u) => u.cells[i] === 'opcja'),
+  href: `/kontakt?zakres=${encodeURIComponent(t.name)}#zakres`,
+}));
+---
+<ol class="tiers">
+  {cards.map((c, i) => (
+    <li class:list={['tier', { 'tier--full': i === cards.length - 1 }]}>
+      <div class="tier__body">
+        <h3 class="tier__name">{c.name}</h3>
+        <p class="tier__who">{c.who}</p>
+
+        <p class="tier__h">W cenie</p>
+        <ul class="tier__list">
+          {c.prev && <li class="tier__inc"><i aria-hidden="true"></i>Wszystko z wariantu „{c.prev}”, a do tego:</li>}
+          {c.added.map((u) => <li><i aria-hidden="true"></i>{u.name}</li>)}
+        </ul>
+
+        {c.extra.length > 0 && (
+          <>
+            <p class="tier__h">Za dopłatą</p>
+            <ul class="tier__list tier__list--extra">
+              {c.extra.map((u) => <li><i aria-hidden="true"></i>{u.name}</li>)}
+            </ul>
+          </>
+        )}
+      </div>
+      <a class="tier__cta" href={c.href}>Zapytaj o ten wariant</a>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .tiers { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-3); align-items: stretch; }
+  .tier {
+    display: flex; flex-direction: column;
+    border: 1px solid var(--line-strong); border-radius: var(--radius);
+    padding: var(--s-4); background: var(--offwhite);
+  }
+  .tier__body { flex: 1; }
+  .tier__name { font-size: var(--fs-h3); }
+  .tier__who { margin-top: var(--s-1); font-size: 1rem; min-height: 3.2em; }
+  .tier__h { margin-top: var(--s-4); padding-bottom: var(--s-1); border-bottom: 1px solid var(--line); font-size: var(--fs-small); font-weight: 600; color: var(--olive); }
+  .tier__list { list-style: none; padding: 0; margin-top: var(--s-2); display: grid; gap: .7rem; font-size: .9375rem; line-height: 1.45; }
+  .tier__list li { display: grid; grid-template-columns: 20px 1fr; gap: .6rem; align-items: start; }
+
+  /* Znacznik: haczyk w kółku (w cenie), plus w przerywanym kółku (za dopłatą) */
+  .tier__list i { width: 18px; height: 18px; margin-top: .12rem; border-radius: 50%; background: var(--brass); position: relative; }
+  .tier__list i::after { content: ''; position: absolute; left: 6px; top: 3.5px; width: 4px; height: 8px; border: solid var(--offwhite); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+  .tier__list--extra i { background: none; border: 1px dashed var(--olive); }
+  .tier__list--extra i::after { left: 4px; top: 8px; width: 8px; height: 0; border: 0; border-top: 1px solid var(--olive); transform: none; }
+  .tier__list--extra i::before { content: ''; position: absolute; left: 8px; top: 4px; height: 8px; border-left: 1px solid var(--olive); }
+  .tier__inc { font-family: var(--serif); font-style: italic; font-size: 1.0625rem; color: var(--olive); }
+  .tier__list .tier__inc i { background: var(--olive); }
+
+  .tier__cta {
+    margin-top: var(--s-4); align-self: flex-start;
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.2em;
+    border: 1px solid var(--olive); border-radius: var(--radius-pill);
+    color: var(--olive); text-decoration: none; font-weight: 500; font-size: .9375rem;
+    transition: background-color .2s var(--ease), color .2s var(--ease);
+  }
+  .tier__cta:hover { background: var(--olive); color: var(--offwhite); }
+
+  /* Najpełniejszy wariant: ciemna karta */
+  .tier--full { background: var(--olive); border-color: var(--olive); color: var(--mist); }
+  .tier--full .tier__name { color: var(--offwhite); }
+  .tier--full .tier__h { color: var(--offwhite); border-color: var(--line-dark); }
+  .tier--full .tier__list li { color: var(--offwhite); }
+  .tier--full .tier__list i { background: var(--mist); }
+  .tier--full .tier__list i::after { border-color: var(--olive); }
+  .tier--full .tier__inc { color: var(--mist); }
+  .tier--full .tier__list .tier__inc i { background: var(--mist); }
+  .tier--full .tier__list--extra i { background: none; border-color: var(--mist); }
+  .tier--full .tier__list--extra i::after { border-color: var(--mist); }
+  .tier--full .tier__list--extra i::before { border-color: var(--mist); }
+  .tier--full .tier__cta { background: var(--offwhite); border-color: var(--offwhite); color: var(--olive); }
+  .tier--full .tier__cta:hover { background: var(--mist); }
+
+  @media (max-width: 900px) {
+    .tiers { grid-template-columns: 1fr; }
+    .tier__who { min-height: 0; }
+  }
+</style>

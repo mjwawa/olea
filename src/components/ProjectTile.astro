@@ -1,0 +1,34 @@
+---
+import Przyklad from './Przyklad.astro';
+import { img, srcset } from '../lib/img';
+interface Props { href: string; type: string; title: string; challenge: string; image?: string; alt?: string; example?: boolean; big?: boolean }
+const { href, type, title, challenge, image, alt = '', example = false, big = false } = Astro.props;
+const src = img(image);
+const set = srcset(image);
+---
+<a class:list={['tile', { 'tile--big': big }]} href={href}>
+  {example && <span class="tile__px"><Przyklad /></span>}
+  {src
+    ? <img class="tile__img" src={src} srcset={set} sizes={big ? "(max-width: 860px) 100vw, 60vw" : "(max-width: 600px) 100vw, 33vw"} alt={alt} loading="lazy" decoding="async" />
+    : <div class="tile__img photo-ph" aria-hidden="true">zdjęcie realizacji</div>}
+  <span class="label tile__type">{type}</span>
+  <span class="tile__title">{title}</span>
+  <span class="tile__ch">{challenge}</span>
+</a>
+
+<style>
+  .tile { display: flex; flex-direction: column; text-decoration: none; color: var(--graphite); position: relative; }
+  .tile__px { position: absolute; top: var(--s-2); left: var(--s-2); z-index: 1; }
+  .tile__img { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; border-radius: var(--radius); transition: filter .3s var(--ease); }
+  /* na telefonie kafle jeden pod drugim: poziomy kadr, żeby trzy realizacje nie zajmowały dwóch ekranów */
+  @media (max-width: 860px) { .tile__img { aspect-ratio: 4 / 3; } }
+  .tile:hover .tile__img { filter: brightness(.94); }
+  .tile__type { margin-top: var(--s-2); }
+  .tile__title { font-family: var(--serif); font-size: 1.5rem; color: var(--olive); line-height: 1.15; margin-top: .35rem; }
+  .tile:hover .tile__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+  .tile__ch { font-size: var(--fs-small); margin-top: var(--s-1); max-width: 38ch; }
+  .tile:not(.tile--big) .tile__img { aspect-ratio: 16 / 10; }
+  .tile--big .tile__img { aspect-ratio: auto; flex: 1; min-height: 420px; }
+  .tile--big .tile__title { font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); }
+  @media (max-width: 860px) { .tile--big .tile__img { aspect-ratio: 4 / 3; min-height: 0; flex: none; } }
+</style>

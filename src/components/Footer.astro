@@ -1,0 +1,60 @@
+---
+import Logo from './Logo.astro';
+import Claim from './Claim.astro';
+import { SITE } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="ftr on-dark">
+  <div class="wrap ftr__grid">
+    <div class="ftr__brand">
+      <Logo variant="vertical" tone="light" size={88} />
+      <Claim class="ftr__claim" />
+    </div>
+
+    <nav aria-label="Mapa strony" class="ftr__col">
+      <h2 class="ftr__h">Dla kogo</h2>
+      <ul>
+        <li><a href="/projektowanie-klinik-medycyny-estetycznej">Kliniki medycyny estetycznej</a></li>
+        <li><a href="/projektowanie-prywatnych-placowek-medycznych">Prywatne placówki medyczne</a></li>
+        <li><a href="/projektowanie-spa-beauty-wellness">SPA, beauty i wellness</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Studio" class="ftr__col">
+      <h2 class="ftr__h">Studio</h2>
+      <ul>
+        <li><a href="/podejscie">Podejście</a></li>
+        <li><a href="/realizacje">Realizacje</a></li>
+        <li><a href="/jak-pracujemy">Jak pracujemy</a></li>
+        <li><a href="/o-nas">O nas</a></li>
+      </ul>
+    </nav>
+    <div class="ftr__col">
+      <h2 class="ftr__h">Kontakt</h2>
+      <ul>
+        <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+        {SITE.phone && <li><a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a></li>}
+        {SITE.linkedin && <li><a href={SITE.linkedin} rel="noopener">LinkedIn</a></li>}
+        {SITE.instagram && <li><a href={SITE.instagram} rel="noopener">Instagram</a></li>}
+        <li><a href="/kontakt">Umów konsultację</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap ftr__base">
+    <span>© {year} Olea Studio</span>
+    <a href="/polityka-prywatnosci">Polityka prywatności</a>
+  </div>
+</footer>
+
+<style>
+  .ftr { padding: var(--s-6) 0 var(--s-3); margin-top: var(--s-7); }
+  .ftr__grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: var(--s-5) var(--s-4); }
+  .ftr__brand { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-3); }
+  .ftr__brand :global(.ftr__claim) { font-size: 1.25rem; color: var(--mist); line-height: 1.35; }
+  .ftr__h { font: 500 var(--fs-small)/1.2 var(--sans); color: var(--offwhite); margin-bottom: var(--s-2); }
+  .ftr ul { list-style: none; padding: 0; display: grid; gap: .55rem; font-size: var(--fs-small); }
+  .ftr a { color: var(--mist); text-decoration: none; }
+  .ftr a:hover { color: var(--offwhite); text-decoration: underline; }
+  .ftr__base { display: flex; justify-content: space-between; gap: var(--s-2); margin-top: var(--s-6); padding-top: var(--s-3); border-top: 1px solid var(--line-dark); font-size: var(--fs-label); color: var(--mist); }
+  @media (max-width: 860px) { .ftr__grid { grid-template-columns: 1fr 1fr; } .ftr__brand { grid-column: 1 / -1; } }
+  @media (max-width: 480px) { .ftr__grid { grid-template-columns: 1fr; } .ftr__base { flex-direction: column; } }
+</style>

@@ -1,0 +1,58 @@
+/* Olea Studio — tokeny systemu Olivewood
+   Źródło: olea_strategia_final.html + olea_architektura_strony.html (v2) */
+
+:root {
+  /* Kolor — dokładnie 5 */
+  --olive: #1F3D2E;     /* tekst nagłówków, ciemne bloki, logo */
+  --graphite: #262624;  /* tekst */
+  --offwhite: #F6F5F0;  /* tło (80%) */
+  --mist: #DDE3DC;      /* linie, tła pomocnicze, akcent na ciemnym */
+  --brass: #86683E;     /* CTA, link, etykieta, stan aktywny — tylko na jasnym tle (4.7:1) */
+
+  /* Pochodne (tylko przezroczystości palety, bez nowych barw) */
+  --mist-40: rgb(221 227 220 / .4);
+  --brass-12: rgb(134 104 62 / .12);
+  --line: var(--mist);
+  --line-dark: rgb(221 227 220 / .28);
+  --line-strong: rgb(31 61 46 / .6); /* obramowania pól: ≥3:1 na off-white */
+
+  /* Typografia */
+  --serif: 'Cardo', 'Iowan Old Style', Georgia, serif;
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Skala ~1.333, baza 17px */
+  --fs-label: 0.75rem;     /* 12 */
+  --fs-small: 0.875rem;    /* 14 */
+  --fs-body: 1.0625rem;    /* 17 */
+  --fs-lead: clamp(1.125rem, 1rem + .6vw, 1.3125rem); /* 18–21 */
+  --fs-h4: 1.5rem;         /* 24 */
+  --fs-h3: clamp(1.625rem, 1.3rem + 1vw, 2rem);      /* 26–32 */
+  --fs-h2: clamp(2.25rem, 1.5rem + 2.8vw, 3.75rem);  /* 36–60 */
+  --fs-h1: clamp(2.75rem, 1.8rem + 4vw, 5.25rem);    /* 44–84 */
+
+  --lh-tight: 1.05;
+  --lh-head: 1.15;
+  --lh-body: 1.62;
+
+  /* Przestrzeń — rytm 8px */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2rem;
+  --s-5: 3rem;
+  --s-6: 4.5rem;
+  --s-7: 7rem;
+  --s-8: 10rem;
+
+  /* Układ */
+  --max: 1280px;
+  --measure: 62ch;
+  --gutter: clamp(1rem, 4vw, 3.5rem);
+
+  /* Kształt — kanciasto; zaokrąglenia tylko pill i avatar */
+  --radius: 2px;
+  --radius-pill: 999px;
+
+  --focus: 0 0 0 2px var(--offwhite), 0 0 0 4px var(--brass);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}

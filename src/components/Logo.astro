@@ -1,0 +1,42 @@
+---
+// Lockupy wg olea_logo_poziom.png / olea_logo_pion.png.
+// Tymczasowo napis z fontów; docelowo podmienić na SVG z krzywymi od grafika.
+import Sygnet from './Sygnet.astro';
+interface Props {
+  variant?: 'horizontal' | 'vertical' | 'mark';
+  tone?: 'olive' | 'light';
+  size?: number; // wysokość sygnetu w px
+  class?: string;
+}
+const { variant = 'horizontal', tone = 'olive', size = 48, class: cls } = Astro.props;
+---
+<span class:list={['logo', `logo--${variant}`, `logo--${tone}`, cls]} style={`--h:${size}px`}>
+  <Sygnet class="logo__mark" />
+  {variant !== 'mark' && (
+    <span class="logo__txt" aria-hidden="true">
+      <span class="logo__name">Olea</span>
+      <span class="logo__sub">Studio</span>
+    </span>
+  )}
+  <span class="visually-hidden">Olea Studio</span>
+</span>
+
+<style>
+  .logo { display: inline-flex; align-items: center; color: var(--olive); line-height: 1; }
+  .logo--light { color: var(--offwhite); }
+  .logo :global(.logo__mark) { height: var(--h); width: calc(var(--h) * 469 / 666); max-width: none; flex: none; }
+  .logo__txt { display: flex; flex-direction: column; align-items: center; }
+  .logo__name {
+    font-family: var(--serif); font-weight: 700; letter-spacing: 0.04em;
+    font-size: calc(var(--h) * .44);
+  }
+  .logo__sub {
+    font-family: var(--sans); font-weight: 400; text-transform: uppercase;
+    font-size: calc(var(--h) * .15); letter-spacing: .38em; padding-left: .38em;
+    margin-top: calc(var(--h) * .07);
+  }
+  .logo--horizontal { gap: calc(var(--h) * .22); }
+  .logo--vertical { flex-direction: column; gap: calc(var(--h) * .28); }
+  .logo--vertical .logo__name { font-size: calc(var(--h) * .3); }
+  .logo--vertical .logo__sub { font-size: calc(var(--h) * .1); }
+</style>

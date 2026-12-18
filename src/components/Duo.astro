@@ -1,0 +1,54 @@
+---
+// Brand Essence jako sekcja: od środka (Ekspert Kliniczny) + od zewnątrz (projektant).
+// Imiona, zdjęcia i bio do uzupełnienia po dostarczeniu materiałów.
+import Przyklad from './Przyklad.astro';
+const people = [
+  {
+    side: 'Od środka',
+    role: 'Ekspert Kliniczny',
+    name: 'Imię Nazwisko',
+    text: 'Wie, ile trwa zabieg i gdzie stoi asystentka. Sprawdza każdy projekt, zanim go zobaczysz.',
+  },
+  {
+    side: 'Od zewnątrz',
+    role: 'Projektant',
+    name: 'Imię Nazwisko',
+    text: 'Odpowiada za to, jak wnętrze wygląda i jak pasuje do Twojej marki.',
+  },
+];
+---
+<div class="duo">
+  <div class="duo__head">
+    <h2>Znamy klinikę od środka. Projektujemy ją od zewnątrz</h2>
+    <p class="lead">Jest nas dwoje: projektant i osoba, która latami pracowała w klinikach. Każdy projekt przechodzi przez ręce obojga.</p>
+  </div>
+  <div class="duo__grid">
+    {people.map((p) => (
+      <article class="duo__p">
+        <p class="duo__side">{p.side}</p>
+        <h3 class="duo__role">{p.role}</h3>
+        <p class="duo__name">{p.name} <Przyklad text="do uzupełnienia" /></p>
+        <p class="duo__text">{p.text}</p>
+      </article>
+    ))}
+  </div>
+  <p class="duo__more"><a href="/o-nas">Poznaj nas bliżej</a></p>
+</div>
+
+<style>
+  .duo__head { max-width: 46rem; }
+  .duo__head .lead { margin-top: var(--s-3); }
+  .duo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s-4) var(--s-6); align-items: start; }
+  .duo__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); }
+  .duo__more { grid-column: 1; }
+  .duo__side { font-family: var(--serif); font-style: italic; font-size: 1.125rem; color: var(--brass); }
+  .duo__role { margin-top: .25rem; }
+  .duo__name { margin-top: var(--s-1); font-size: var(--fs-small); font-weight: 500; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  .duo__text { margin-top: var(--s-2); }
+  .duo__more { font-weight: 500; }
+  @media (max-width: 900px) { .duo { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) {
+    .duo__grid { grid-template-columns: 1fr; }
+    .duo { grid-template-columns: 1fr; }
+  }
+</style>

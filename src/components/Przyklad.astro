@@ -1,0 +1,15 @@
+---
+// Znacznik treści przykładowej. Przed launchem: `grep -r "<Przyklad" src` musi zwrócić 0 wyników.
+interface Props { text?: string }
+const { text = 'Treść przykładowa' } = Astro.props;
+---
+<span class="px">{text}</span>
+
+<style>
+  .px {
+    display: inline-flex; align-items: center; gap: .4em;
+    font: 500 var(--fs-label)/1 var(--sans); color: var(--olive);
+    background: var(--mist); padding: .4em .7em; border-radius: var(--radius);
+  }
+  .px::before { content: ''; width: .5em; height: .5em; border-radius: 50%; background: var(--brass); }
+</style>

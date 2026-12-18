@@ -1,0 +1,42 @@
+---
+import SygnetWindow from './SygnetWindow.astro';
+import Button from './Button.astro';
+interface Props { title: string; lead: string; image?: string; imageAlt?: string; realizacjeHref?: string; compact?: boolean }
+const { title, lead, image, imageAlt, realizacjeHref = '/realizacje', compact = false } = Astro.props;
+---
+<section class:list={['hero', { 'hero--compact': compact }]}>
+  <div class="wrap hero__grid">
+    <div class="hero__txt">
+      <h1>{title}</h1>
+      <p class="lead hero__lead">{lead}</p>
+      <div class="hero__ctas">
+        <Button href="/kontakt">Umów konsultację</Button>
+        <Button href={realizacjeHref} variant="secondary">Zobacz realizacje</Button>
+      </div>
+    </div>
+    <SygnetWindow class="hero__win" src={image} alt={imageAlt} />
+  </div>
+</section>
+
+<style>
+  .hero { padding: var(--s-6) 0 var(--s-7); }
+  .hero__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-5); align-items: center; }
+  .hero__txt h1 { max-width: 15ch; font-size: clamp(2.75rem, 1.4rem + 4.6vw, 5.75rem); letter-spacing: -0.02em; line-height: 1; }
+  /* Długie nagłówki z frazą SEO (podstrony segmentów) */
+  .hero--compact .hero__txt h1 { font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.5rem); max-width: 22ch; }
+  .hero__lead { margin-top: var(--s-4); max-width: 46ch; }
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-5); }
+  .hero__grid :global(.hero__win) { max-width: 440px; justify-self: end; width: 100%; }
+  /* Tekst wchodzi po kolei razem z rysującym się sygnetem */
+  .hero__txt > :global(*) { animation: hero-in .9s var(--ease) both; }
+  .hero__txt > :global(:nth-child(2)) { animation-delay: .12s; }
+  .hero__txt > :global(:nth-child(3)) { animation-delay: .24s; }
+  .hero__txt > :global(:nth-child(4)) { animation-delay: .5s; }
+  @keyframes hero-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 860px) {
+    .hero { padding: var(--s-4) 0 var(--s-6); }
+    .hero__grid { grid-template-columns: 1fr; }
+    .hero__grid :global(.hero__win) { order: -1; max-width: min(240px, 62vw); justify-self: start; }
+    .hero--compact .hero__grid :global(.hero__win) { max-width: 170px; }
+    }
+</style>

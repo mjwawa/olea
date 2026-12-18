@@ -1,0 +1,164 @@
+---
+// Polityka prywatności — SZKIC do weryfikacji prawnej.
+// Opisuje stan faktyczny strony na 2026-10-11: formularz (public/api/kontakt.php), potwierdzenie e-mail,
+// limit zgłoszeń z zahashowanym IP, hosting home.pl, brak cookies i analityki, fonty lokalne.
+// Po dodaniu GA4 / pikseli / Calendly / newslettera (Etap 2) sekcje 3, 5 i 8 wymagają aktualizacji.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Przyklad from '../components/Przyklad.astro';
+import { SITE } from '../data/site';
+
+const updated = '11 października 2026';
+const toc = [
+  ['administrator', 'Administrator danych'],
+  ['dane', 'Jakie dane zbieramy'],
+  ['cele', 'Cele i podstawy prawne'],
+  ['okres', 'Jak długo przechowujemy dane'],
+  ['odbiorcy', 'Komu przekazujemy dane'],
+  ['prawa', 'Twoje prawa'],
+  ['bezpieczenstwo', 'Bezpieczeństwo'],
+  ['cookies', 'Pliki cookies'],
+  ['zmiany', 'Zmiany polityki'],
+];
+---
+<Base
+  title="Polityka prywatności · Olea Studio"
+  description="Jak Olea Studio przetwarza dane osobowe przekazane przez formularz kontaktowy i e-mail. Administrator, cele, okres przechowywania i Twoje prawa."
+>
+  <PageHead title="Polityka prywatności" lead="Jakie dane zbieramy, po co, jak długo je przechowujemy i jakie masz prawa. Bez drobnego druku." />
+
+  <div class="wrap pp-meta">
+    <p>Ostatnia aktualizacja: {updated}</p>
+    <Przyklad text="Szkic do weryfikacji prawnej: dane firmy i okresy przechowywania do uzupełnienia" />
+  </div>
+
+  <div class="sec wrap legal">
+    <nav class="legal__toc" aria-label="Spis treści">
+      <p class="legal__toc-h">Spis treści</p>
+      <ol>{toc.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol>
+    </nav>
+
+    <article class="legal__body">
+      <section id="administrator">
+        <h2>1. Administrator danych</h2>
+        <p>Administratorem Twoich danych osobowych jest <strong>[pełna nazwa firmy i forma prawna]</strong>, z siedzibą pod adresem <strong>[adres]</strong>, NIP <strong>[NIP]</strong>, REGON <strong>[REGON]</strong>, działająca pod marką Olea Studio.</p>
+        <p>W sprawach dotyczących danych osobowych napisz na <a href={`mailto:${SITE.email}`}>{SITE.email}</a> lub na adres siedziby. Nie wyznaczyliśmy inspektora ochrony danych, bo nie wymagają tego przepisy przy naszej skali przetwarzania.</p>
+      </section>
+
+      <section id="dane">
+        <h2>2. Jakie dane zbieramy</h2>
+        <h3>Formularz kontaktowy</h3>
+        <p>Gdy wysyłasz zgłoszenie, przekazujesz nam:</p>
+        <ul>
+          <li>imię i nazwisko oraz adres e-mail (wymagane),</li>
+          <li>numer telefonu i miasto inwestycji (opcjonalnie),</li>
+          <li>informacje o placówce: typ, metraż, liczbę gabinetów, etap, zakres współpracy, planowany termin otwarcia i przedział budżetu,</li>
+          <li>treść wiadomości, jeśli ją dopiszesz.</li>
+        </ul>
+        <p>Prosimy, nie wpisuj w formularzu danych o zdrowiu ani danych pacjentów. Nie są nam potrzebne do przygotowania projektu.</p>
+        <h3>Korespondencja e-mail i telefon</h3>
+        <p>Jeśli piszesz lub dzwonisz bezpośrednio, przetwarzamy dane, które sam przekazujesz: zwykle imię, nazwisko, adres e-mail, numer telefonu i treść rozmowy.</p>
+        <h3>Dane techniczne</h3>
+        <p>Żeby chronić formularz przed spamem, przez godzinę przechowujemy skrót (hash) Twojego adresu IP połączony z losowym ciągiem znaków. Ze skrótu nie da się odtworzyć adresu IP. Serwer hostingowy zapisuje też standardowe logi (adres IP, data, odwiedzony adres, typ przeglądarki) w celu zapewnienia bezpieczeństwa i działania strony.</p>
+      </section>
+
+      <section id="cele">
+        <h2>3. Cele i podstawy prawne</h2>
+        <div class="legal__tbl">
+          <table>
+            <thead><tr><th scope="col">Cel</th><th scope="col">Podstawa prawna (RODO)</th></tr></thead>
+            <tbody>
+              <tr><td>Odpowiedź na zgłoszenie, umówienie konsultacji i przygotowanie propozycji współpracy</td><td>art. 6 ust. 1 lit. b: działania na Twoje żądanie przed zawarciem umowy, oraz art. 6 ust. 1 lit. a: zgoda wyrażona w formularzu</td></tr>
+              <tr><td>Wysłanie automatycznego potwierdzenia otrzymania zgłoszenia</td><td>art. 6 ust. 1 lit. b</td></tr>
+              <tr><td>Ochrona formularza przed spamem i nadużyciami, bezpieczeństwo strony</td><td>art. 6 ust. 1 lit. f: nasz prawnie uzasadniony interes</td></tr>
+              <tr><td>Ustalenie, dochodzenie lub obrona roszczeń</td><td>art. 6 ust. 1 lit. f</td></tr>
+              <tr><td>Realizacja umowy, jeśli zdecydujemy się współpracować, oraz obowiązki księgowe i podatkowe</td><td>art. 6 ust. 1 lit. b i lit. c</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Podanie danych jest dobrowolne, ale bez imienia, nazwiska i adresu e-mail nie odpowiemy na zgłoszenie. Nie podejmujemy decyzji w sposób zautomatyzowany i nie profilujemy.</p>
+      </section>
+
+      <section id="okres">
+        <h2>4. Jak długo przechowujemy dane</h2>
+        <ul>
+          <li>Zgłoszenia, po których nie doszło do współpracy: <strong>[np. 12 miesięcy]</strong> od ostatniego kontaktu, potem je usuwamy.</li>
+          <li>Dane klientów: przez czas współpracy, a następnie do upływu terminów przedawnienia roszczeń i okresów wymaganych przez przepisy podatkowe.</li>
+          <li>Skrót adresu IP w zabezpieczeniu formularza: 1 godzina.</li>
+          <li>Logi serwera: zgodnie z ustawieniami hostingu, <strong>[okres u home.pl]</strong>.</li>
+        </ul>
+        <p>Jeśli cofniesz zgodę lub zgłosisz sprzeciw, usuniemy dane wcześniej, chyba że musimy je zachować na podstawie przepisów.</p>
+      </section>
+
+      <section id="odbiorcy">
+        <h2>5. Komu przekazujemy dane</h2>
+        <p>Nie sprzedajemy danych. Dostęp do nich mają tylko osoby z zespołu Olea Studio oraz dostawcy usług, którzy przetwarzają je w naszym imieniu na podstawie umowy powierzenia:</p>
+        <ul>
+          <li>dostawca hostingu i poczty e-mail: <strong>home.pl S.A.</strong>, serwery w Polsce,</li>
+          <li><strong>[biuro rachunkowe]</strong>, jeśli zawrzemy umowę,</li>
+          <li><strong>[inne narzędzia, np. kalendarz konsultacji: dopisać po wdrożeniu]</strong>.</li>
+        </ul>
+        <p>Dane nie są przekazywane poza Europejski Obszar Gospodarczy.</p>
+      </section>
+
+      <section id="prawa">
+        <h2>6. Twoje prawa</h2>
+        <p>Masz prawo do:</p>
+        <ul>
+          <li>dostępu do swoich danych i otrzymania ich kopii,</li>
+          <li>sprostowania danych, które są nieprawidłowe,</li>
+          <li>usunięcia danych,</li>
+          <li>ograniczenia przetwarzania,</li>
+          <li>przeniesienia danych,</li>
+          <li>sprzeciwu wobec przetwarzania na podstawie naszego prawnie uzasadnionego interesu,</li>
+          <li>cofnięcia zgody w dowolnym momencie, bez wpływu na zgodność z prawem przetwarzania przed jej cofnięciem.</li>
+        </ul>
+        <p>Żeby skorzystać z tych praw, napisz na <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Odpowiemy w ciągu miesiąca.</p>
+        <p>Jeśli uważasz, że przetwarzamy dane niezgodnie z prawem, możesz złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa, <a href="https://uodo.gov.pl" rel="noopener">uodo.gov.pl</a>).</p>
+      </section>
+
+      <section id="bezpieczenstwo">
+        <h2>7. Bezpieczeństwo</h2>
+        <p>Strona działa w całości przez szyfrowane połączenie HTTPS. Formularz jest chroniony przed automatycznymi zgłoszeniami. Dostęp do skrzynki ze zgłoszeniami mają tylko osoby, które ich potrzebują do pracy.</p>
+      </section>
+
+      <section id="cookies">
+        <h2>8. Pliki cookies</h2>
+        <p>Ta strona nie używa plików cookies analitycznych ani marketingowych i nie łączy się z zewnętrznymi serwisami. Fonty i grafiki ładujemy z naszego serwera. Dlatego nie wyświetlamy banera zgody na cookies.</p>
+        <p>Profile Olea Studio w mediach społecznościowych, do których prowadzą linki, mają własne zasady prywatności. Obowiązują one po przejściu na ich strony.</p>
+      </section>
+
+      <section id="zmiany">
+        <h2>9. Zmiany polityki</h2>
+        <p>Gdy dodamy nowe narzędzia, na przykład statystyki odwiedzin, newsletter albo kalendarz konsultacji, zaktualizujemy tę politykę i datę u góry strony.</p>
+      </section>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .pp-meta { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); align-items: center; font-size: var(--fs-small); margin-top: var(--s-2); }
+  .legal { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: var(--s-6); align-items: start; padding-top: var(--s-5); }
+  .legal > *, .legal__body > * { min-width: 0; }
+  .legal__toc { position: sticky; top: 110px; border-top: 1px solid var(--olive); padding-top: var(--s-2); }
+  .legal__toc-h { font-size: var(--fs-small); font-weight: 600; color: var(--olive); }
+  .legal__toc ol { margin-top: var(--s-1); padding-left: 1.3em; display: grid; gap: .35rem; font-size: var(--fs-small); }
+  .legal__toc a { text-decoration: none; }
+  .legal__toc a:hover { text-decoration: underline; }
+  .legal__body { max-width: 46rem; display: grid; gap: var(--s-5); }
+  .legal__body section { scroll-margin-top: 110px; }
+  .legal__body h2 { font-size: var(--fs-h3); padding-bottom: var(--s-1); border-bottom: 1px solid var(--line); }
+  .legal__body h3 { font-family: var(--sans); font-size: 1rem; font-weight: 600; color: var(--olive); margin-top: var(--s-3); }
+  .legal__body p, .legal__body ul { margin-top: var(--s-2); }
+  .legal__body ul { padding-left: 1.2em; display: grid; gap: .4rem; }
+  .legal__body li::marker { color: var(--brass); }
+  .legal__body strong { font-weight: 600; color: var(--olive); }
+  .legal__tbl { margin-top: var(--s-2); overflow-x: auto; }
+  .legal__tbl table { width: 100%; border-collapse: collapse; font-size: .9375rem; min-width: 520px; }
+  .legal__tbl th { text-align: left; font-weight: 600; color: var(--olive); padding: .6rem .8rem .6rem 0; border-bottom: 1px solid var(--olive); }
+  .legal__tbl td { padding: .7rem .8rem .7rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  @media (max-width: 900px) {
+    .legal { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+    .legal__toc { position: static; }
+  }
+</style>

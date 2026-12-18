@@ -1,0 +1,24 @@
+---
+// Filar: Pacjent, który wraca (wersja mini do kart filarów).
+// Wejście → recepcja → oczekiwanie → gabinet → osobne wyjście.
+---
+<svg class="rys" viewBox="0 0 240 180" role="img" aria-label="Rzut kliniki ze ścieżką pacjenta od wejścia przez recepcję, poczekalnię i gabinet do osobnego wyjścia">
+  <path class="w" d="M10 10 H230 V120 M230 150 V170 H70 M30 170 H10 V10" />
+  <path class="w" d="M130 10 V95 H160 M195 95 H230" />
+  <!-- poczekalnia: fotele w grupach -->
+  <rect class="l" x="22" y="22" width="14" height="14" rx="4" />
+  <rect class="l" x="40" y="22" width="14" height="14" rx="4" />
+  <rect class="l" x="22" y="40" width="14" height="14" rx="4" />
+  <rect class="l" x="96" y="22" width="14" height="14" rx="4" />
+  <!-- recepcja odsunięta od wejścia -->
+  <rect class="l" x="74" y="120" width="40" height="15" rx="7" />
+  <!-- fotel zabiegowy -->
+  <rect class="l" x="168" y="22" width="22" height="44" rx="7" />
+  <!-- ścieżka -->
+  <path class="a" d="M50 168 V148 H122 V112 H178 V70 V112 H205 V135 H232 M122 112 V64" />
+  <circle class="nf" cx="50" cy="160" r="4" />
+  <circle class="nf" cx="94" cy="148" r="4" />
+  <circle class="nf" cx="122" cy="64" r="4" />
+  <circle class="nf" cx="178" cy="70" r="4" />
+  <circle class="af" cx="228" cy="135" r="5" />
+</svg>

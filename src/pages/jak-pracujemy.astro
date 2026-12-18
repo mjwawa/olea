@@ -1,0 +1,108 @@
+---
+// Jak pracujemy — struktura wg olea_architektura_strony.html, sekcja 05.
+// Cel: rozbroić obawy o budżet, terminy i sanepid. Bez jawnego cennika.
+import Prowadnica from '../components/Prowadnica.astro';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import ScopeMatrix from '../components/ScopeMatrix.astro';
+import Faq from '../components/Faq.astro';
+import Przyklad from '../components/Przyklad.astro';
+import CtaBand from '../components/CtaBand.astro';
+import PhotoBand from '../components/PhotoBand.astro';
+import { PROCES, FAQ } from '../data/oferta';
+import { SITE } from '../data/site';
+
+const rules = [
+  { t: 'Terminy znasz przed umową', d: 'Zanim cokolwiek podpiszesz, wiesz, kiedy dostaniesz koncepcję, kiedy rysunki i kiedy możesz otworzyć drzwi dla pacjentów.' },
+  { t: 'Każda złotówka rozpisana', d: 'W kosztorysie każda pozycja ma nazwę, ilość i cenę. Nie znajdziesz tam „robót dodatkowych” ani „instalacji ogółem”.' },
+  { t: 'Żadnych niespodzianek w kosztach', d: 'Jeśli coś zmienia budżet, najpierw tłumaczymy dlaczego i pokazujemy, z czego możesz wybrać. Dopiero potem cokolwiek zamawiamy.' },
+  { t: 'Zawsze wiesz, co się dzieje', d: 'Po każdym etapie dostajesz krótkie podsumowanie: co już jest, co dalej i o czym musisz zdecydować.' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url: `${SITE.url}/jak-pracujemy`,
+  mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base
+  title="Jak pracujemy · Proces i zakres projektu kliniki · Olea Studio"
+  description="Proces projektowania kliniki od konsultacji i oceny lokalu po odbiór sanepidu. Trzy warianty współpracy: projekt, projekt z nadzorem, realizacja pod klucz."
+  jsonLd={jsonLd}
+>
+  <!-- Spod wstępu do kroku 1; dalej prowadzi łamana linia procesu -->
+  <Prowadnica from=".ph__lead" fromAt="0.62 1" to=".proc__step:first-child .proc__n" toAt={0.5} dot={false} />
+  <PageHead
+    title="Od konsultacji do otwarcia"
+    lead="Tak wygląda praca z nami krok po kroku. Wybierasz, ile chcesz nam powierzyć, a terminy i koszty znasz, zanim cokolwiek podpiszesz."
+  />
+
+  <section class="sec wrap" aria-labelledby="h-proces">
+    <div class="split">
+      <div class="split__aside">
+        <h2 id="h-proces">Sześć kroków</h2>
+        <p>Zaczynamy od konsultacji. Ekspert Kliniczny jest z nami od pierwszego oglądania lokalu, a nie dopiero przy odbiorze.</p>
+      </div>
+      <ProcessSteps steps={PROCES} sketches />
+    </div>
+  </section>
+
+  <PhotoBand src="/img/strona/rzut-materialy-2000.webp" alt="Wizualizacja: rzut kliniki i próbki materiałów na stole projektowym" />
+
+  <section class="sec wrap" aria-labelledby="h-zakres">
+    <div class="sec__head">
+      <h2 id="h-zakres">Ile chcesz nam powierzyć?</h2>
+    </div>
+    <p class="intro">Każdy kolejny wariant zawiera wszystko z poprzedniego. Ekspert Kliniczny sprawdza projekt w każdym z nich. <Przyklad text="podział usług do potwierdzenia" /></p>
+    <ScopeMatrix />
+  </section>
+
+  <section class="sec wrap" aria-labelledby="h-zasady">
+    <div class="sec__head">
+      <h2 id="h-zasady">Terminy i pieniądze bez niespodzianek</h2>
+    </div>
+    <ul class="rules">
+      {rules.map((r) => <li><h3>{r.t}</h3><p>{r.d}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="sec tint" aria-labelledby="h-faq">
+    <div class="wrap">
+      <div class="split">
+        <div class="split__aside">
+          <h2 id="h-faq">Najczęstsze pytania</h2>
+          <p>Nie ma tu Twojego pytania? Zadaj je nam bezpośrednio.</p>
+        </div>
+        <Faq items={FAQ} />
+      </div>
+    </div>
+  </section>
+
+  <div class="sec">
+    <CtaBand title="Zacznijmy od konsultacji" text="Porozmawiamy o lokalu, zabiegach, terminie i budżecie. Po konsultacji będziesz wiedzieć, czy i jak możemy razem działać." />
+  </div>
+</Base>
+
+<style>
+  .split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--s-6); align-items: start; }
+  .split__aside { position: sticky; top: 120px; }
+  .split__aside p { margin-top: var(--s-2); }
+
+  .intro { margin: calc(var(--s-3) * -1) 0 var(--s-5); max-width: 60ch; display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
+
+
+  .rules { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 var(--s-5); border-top: 1px solid var(--olive); }
+  .rules li { padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
+  .rules h3 { font-size: var(--fs-h4); }
+  .rules p { margin-top: var(--s-1); }
+
+  @media (max-width: 900px) {
+    .split { grid-template-columns: 1fr; gap: var(--s-4); }
+    .split__aside { position: static; }
+    .rules { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+      }
+</style>

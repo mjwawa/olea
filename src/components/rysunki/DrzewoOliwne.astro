@@ -1,0 +1,120 @@
+---
+// Drzewo oliwne w stylu sygnetu: pień i gałęzie to łamane kreski,
+// liście to małe kryształy z logo (kontur sygnetu + jedna fasetka), część wypełniona jak w logo.
+// Oliwki: kilka mosiężnych kropek. Rośnie od linii gruntu w górę w takt przewijania (skrypt niżej).
+// Geometria liczona tutaj, deterministycznie (bez losowości przy każdym buildzie).
+
+type P = [number, number];
+
+// Sygnet: wierzchołki konturu i jedna fasetka (te same co w SygnetWindow / Krysztal)
+const OUT: P[] = [[552.42, 877.81], [714.95, 894.06], [833.87, 777.3], [813.05, 452.47], [477.27, 228.62], [365.22, 605.33]];
+const FACET: [P, P] = [[477.27, 228.62], [640, 680]];
+const BASE: P = [633.7, 885.9];          // środek dolnej krawędzi: tu liść „wyrasta” z gałązki
+const AXIS = Math.atan2(228.62 - 885.9, 477.27 - 633.7); // kierunek od nasady do czubka liścia
+// skala liścia: wzdłuż osi dłużej, w poprzek węziej — kryształ wysmuklony jak liść oliwny
+const LEAF_L = 0.042, LEAF_W = 0.026;
+const AXIS_DEG = (AXIS * 180) / Math.PI;
+
+// Gałęzie: łamane od pnia; liście rozkładamy wzdłuż nich
+const trunk: P[] = [[160, 392], [157, 340], [167, 286], [159, 238], [162, 212]];
+const branches: P[][] = [
+  [[162, 214], [118, 172], [76, 150]],
+  [[162, 214], [206, 168], [252, 146]],
+  [[161, 226], [163, 148], [150, 96]],
+  [[118, 172], [114, 120]],
+  [[206, 168], [218, 116]],
+  [[165, 268], [222, 250], [262, 236]],
+  [[158, 300], [112, 284], [78, 272]],
+  [[163, 148], [196, 112]],
+];
+
+// prosty, deterministyczny generator liczb (to samo drzewo przy każdym buildzie)
+let seed = 7;
+const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+
+type Leaf = { x: number; y: number; deg: number; filled: boolean };
+const leaves: Leaf[] = [];
+const fruits: P[] = [];
+const deg = (r: number) => (r * 180) / Math.PI;
+
+for (const b of branches) {
+  for (let s = 0; s < b.length - 1; s++) {
+    const [x1, y1] = b[s], [x2, y2] = b[s + 1];
+    const dir = Math.atan2(y2 - y1, x2 - x1);
+    const len = Math.hypot(x2 - x1, y2 - y1);
+    const n = Math.max(2, Math.round(len / 14));
+    for (let k = 1; k <= n; k++) {
+      const t = k / (n + 0.4);
+      const side = k % 2 ? 1 : -1;
+      // liście odchylone od gałązki na przemian, z lekkim rozrzutem; zawsze lekko ku górze
+      const a = dir + side * (0.62 + rnd() * 0.3) - 0.12;
+      leaves.push({ x: x1 + (x2 - x1) * t, y: y1 + (y2 - y1) * t, deg: deg(a - AXIS), filled: rnd() < 0.16 });
+      if (rnd() < 0.09) fruits.push([x1 + (x2 - x1) * t + Math.cos(dir + side * 1.6) * 7, y1 + (y2 - y1) * t + 9]);
+    }
+  }
+  // kępka na końcu gałęzi
+  const [xe, ye] = b[b.length - 1], [xp, yp] = b[b.length - 2];
+  const dir = Math.atan2(ye - yp, xe - xp);
+  for (const off of [-0.55, 0, 0.55]) leaves.push({ x: xe, y: ye, deg: deg(dir + off - AXIS), filled: off === 0 && rnd() < 0.5 });
+}
+
+const pts = (p: P[]) => p.map(([x, y]) => `${x},${y}`).join(' ');
+const leafOutline = OUT.map(([x, y]) => `${x},${y}`).join(' ');
+const leafFacet = `M${FACET[0][0]} ${FACET[0][1]}L${FACET[1][0]} ${FACET[1][1]}`;
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+<svg class:list={['olt', cls]} viewBox="30 40 280 356" role="img" aria-label="Rysunek: drzewo oliwne, którego liście mają kształt kryształu z logo Olea Studio">
+  <defs>
+    <g id="olt-leaf">
+      <polygon points={leafOutline} />
+      <path d={leafFacet} />
+    </g>
+  </defs>
+  <g class="olt__wood">
+    <polyline points={pts(trunk)} class="olt__trunk" />
+    {branches.map((b) => <polyline points={pts(b)} />)}
+  </g>
+  <g class="olt__leaves">
+    {leaves.map((l) => (
+      <use href="#olt-leaf" class:list={['olt__leaf', { 'olt__leaf--fill': l.filled }]}
+        transform={`translate(${l.x.toFixed(1)} ${l.y.toFixed(1)}) rotate(${(l.deg + AXIS_DEG).toFixed(1)}) scale(${LEAF_L} ${LEAF_W}) rotate(${(-AXIS_DEG).toFixed(1)}) translate(${-BASE[0]} ${-BASE[1]})`} />
+    ))}
+  </g>
+  <g class="olt__fruit">
+    {fruits.map(([x, y]) => <ellipse cx={x.toFixed(1)} cy={y.toFixed(1)} rx="3.2" ry="4.2" />)}
+  </g>
+</svg>
+
+<style>
+  .olt { --p: 1; display: block; width: 100%; height: auto; overflow: visible; color: var(--olive);
+    /* rośnie od gruntu w górę */
+    clip-path: inset(calc((1 - var(--p)) * 100%) -20% -2px -20%); }
+  .olt__wood polyline { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: miter; stroke-linecap: square; }
+  .olt__wood .olt__trunk { stroke-width: 2.6; }
+  .olt__leaf { fill: var(--offwhite); stroke: currentColor; stroke-width: 30; stroke-linejoin: miter; }
+  .olt__leaf--fill { fill: currentColor; }
+  .olt__fruit ellipse { fill: var(--rys-acc); }
+</style>
+
+<script>
+  // Postęp wzrostu: 0, gdy rysunek wjeżdża od dołu okna; 1, gdy jego dół dojdzie do 75% wysokości okna.
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const trees = [...document.querySelectorAll<SVGSVGElement>('svg.olt')];
+  if (!still && trees.length) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const vh = innerHeight;
+      for (const t of trees) {
+        const r = t.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (vh - r.top) / (r.height + vh * 0.25)));
+        t.style.setProperty('--p', p.toFixed(3));
+      }
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll, { passive: true });
+    update();
+  }
+</script>

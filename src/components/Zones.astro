@@ -1,0 +1,22 @@
+---
+// Strefy charakterystyczne dla typu placówki. Równorzędne — bez numeracji. Każda ze znakiem-rzutem.
+import ZnakStrefy from './rysunki/ZnakStrefy.astro';
+import type { Znak } from '../data/znaki';
+interface Props { items: { name: string; text: string; icon?: Znak }[] }
+const { items } = Astro.props;
+---
+<ul class="zn">
+  {items.map((z) => (
+    <li>{z.icon && <div class="zn__ico"><ZnakStrefy name={z.icon} /></div>}<h3>{z.name}</h3><p>{z.text}</p></li>
+  ))}
+</ul>
+
+<style>
+  /* Bez siatki kresek: same znaki-rzuty, nazwa i krótki opis, z oddechem między nimi */
+  .zn { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-6) var(--s-5); }
+  .zn__ico { width: 64px; margin-bottom: var(--s-3); }
+  .zn h3 { font-size: var(--fs-h4); }
+  .zn p { margin-top: var(--s-1); font-size: 1rem; max-width: 34ch; }
+  @media (max-width: 900px) { .zn { grid-template-columns: 1fr 1fr; gap: var(--s-5) var(--s-4); } }
+  @media (max-width: 600px) { .zn { grid-template-columns: 1fr; } }
+</style>

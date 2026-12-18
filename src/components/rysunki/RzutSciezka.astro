@@ -1,0 +1,53 @@
+---
+// Duży rzut kliniki ze ścieżką pacjenta. Numeracja 1–5 = przystanki z PatientPath
+// (wejście, recepcja, oczekiwanie, gabinet, wyjście). Ostatni przystanek w mosiądzu.
+const stops = [
+  { n: 1, x: 65, y: 272 },
+  { n: 2, x: 65, y: 200 },
+  { n: 3, x: 115, y: 112 },
+  { n: 4, x: 335, y: 96 },
+];
+---
+<svg class="rys rys--plan" viewBox="0 0 480 300" role="img" aria-label="Rzut kliniki: pacjent wchodzi, mija recepcję odsuniętą od wejścia, czeka w poczekalni z miejscami w osobnych grupach, idzie korytarzem do gabinetu i wychodzi osobnym wyjściem przez strefę po zabiegu, bez przechodzenia przez poczekalnię">
+  <!-- ściany zewnętrzne: wejście (dół, lewo) i osobne wyjście (prawa ściana) -->
+  <path class="w" d="M10 10 H470 V225 M470 262 V290 H90 M40 290 H10 V10" />
+  <path class="t" d="M40 290 V252 A38 38 0 0 1 78 290" />
+  <!-- gabinety nad korytarzem -->
+  <path class="w" d="M200 10 V150 M290 10 V150 M380 10 V150" />
+  <path class="w" d="M200 150 H230 M262 150 H320 M352 150 H410 M442 150 H470" />
+  <!-- pomieszczenia pod korytarzem: zaplecze i strefa po zabiegu -->
+  <path class="w" d="M200 200 H225 M255 200 H400 M440 200 H470 M200 200 V290 M300 200 V290" />
+
+  <!-- recepcja przy ścianie, odsunięta od drzwi -->
+  <rect class="l" x="18" y="172" width="22" height="54" rx="6" />
+  <!-- poczekalnia: dwie grupy foteli -->
+  <rect class="l" x="26" y="28" width="18" height="18" rx="5" />
+  <rect class="l" x="50" y="28" width="18" height="18" rx="5" />
+  <rect class="l" x="26" y="52" width="18" height="18" rx="5" />
+  <rect class="l" x="120" y="28" width="18" height="18" rx="5" />
+  <rect class="l" x="144" y="28" width="18" height="18" rx="5" />
+  <rect class="l" x="144" y="52" width="18" height="18" rx="5" />
+  <circle class="t" cx="96" cy="44" r="12" />
+  <!-- fotele zabiegowe i umywalki -->
+  <rect class="l" x="230" y="28" width="26" height="56" rx="9" />
+  <rect class="l" x="322" y="28" width="26" height="56" rx="9" />
+  <rect class="l" x="412" y="28" width="26" height="56" rx="9" />
+  <rect class="l" x="268" y="58" width="16" height="22" rx="2" />
+  <rect class="l" x="358" y="58" width="16" height="22" rx="2" />
+  <rect class="l" x="448" y="58" width="16" height="22" rx="2" />
+  <!-- zaplecze: blat; strefa po zabiegu: fotele -->
+  <rect class="t" x="210" y="262" width="80" height="20" />
+  <rect class="l" x="330" y="236" width="26" height="26" rx="8" />
+  <rect class="l" x="364" y="236" width="26" height="26" rx="8" />
+
+  <!-- ścieżka pacjenta -->
+  <path class="a" d="M65 288 V112 H170 V175 H335 V96 V175 H420 V245 H472" />
+  {stops.map((s) => (
+    <g>
+      <circle class="nf" cx={s.x} cy={s.y} r="11" />
+      <text class="nt" x={s.x} y={s.y}>{s.n}</text>
+    </g>
+  ))}
+  <circle class="af" cx="452" cy="245" r="11" />
+  <text class="nt" x="452" y="245">5</text>
+</svg>

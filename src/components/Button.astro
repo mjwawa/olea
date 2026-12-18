@@ -1,0 +1,31 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'light';
+  type?: 'button' | 'submit';
+  class?: string;
+}
+const { href, variant = 'primary', type = 'button', class: cls } = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+<Tag href={href} type={href ? undefined : type} class:list={['btn', `btn--${variant}`, cls]}><slot /></Tag>
+
+<style>
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 48px; padding: 0 1.6em;
+    border-radius: var(--radius-pill);
+    font: 500 0.9375rem/1 var(--sans);
+    letter-spacing: 0.01em;
+    text-decoration: none; cursor: pointer;
+    border: 1px solid transparent;
+    transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
+  }
+  .btn--primary { background: var(--brass); color: var(--offwhite); }
+  .btn--primary:hover { background: var(--olive); color: var(--offwhite); }
+  .btn--secondary { background: transparent; color: var(--olive); border-color: var(--olive); }
+  .btn--secondary:hover { background: var(--olive); color: var(--offwhite); }
+  /* Na ciemnym bloku: mosiądz ma za mały kontrast z olive, więc off-white */
+  .btn--light { background: var(--offwhite); color: var(--olive); }
+  .btn--light:hover { background: var(--mist); color: var(--olive); }
+</style>

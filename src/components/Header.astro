@@ -1,0 +1,102 @@
+---
+import Logo from './Logo.astro';
+import Button from './Button.astro';
+
+// „Wiedza” wraca do menu w Etapie 2, razem z blogiem.
+const segments = [
+  { href: '/projektowanie-klinik-medycyny-estetycznej', name: 'Kliniki medycyny estetycznej' },
+  { href: '/projektowanie-prywatnych-placowek-medycznych', name: 'Prywatne placówki medyczne' },
+  { href: '/projektowanie-spa-beauty-wellness', name: 'SPA, beauty i wellness' },
+];
+const links = [
+  { href: '/podejscie', name: 'Podejście' },
+  { href: '/realizacje', name: 'Realizacje' },
+  { href: '/jak-pracujemy', name: 'Jak pracujemy' },
+  { href: '/o-nas', name: 'O nas' },
+];
+const path = Astro.url.pathname;
+---
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a href="/" class="hdr__home" aria-label="Olea Studio, strona główna"><Logo size={44} /></a>
+
+    <button class="hdr__toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+
+    <nav id="menu" class="hdr__nav" aria-label="Główna">
+      <ul class="hdr__list">
+        <li class="hdr__drop">
+          <button class="hdr__link hdr__dropbtn" aria-expanded="false" aria-controls="seg">Dla kogo</button>
+          <ul id="seg" class="hdr__sub">
+            {segments.map((s) => <li><a href={s.href} aria-current={path === s.href ? 'page' : undefined}>{s.name}</a></li>)}
+          </ul>
+        </li>
+        {links.map((l) => (
+          <li><a class="hdr__link" href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.name}</a></li>
+        ))}
+      </ul>
+      <Button href="/kontakt" class="hdr__cta">Umów konsultację</Button>
+    </nav>
+  </div>
+</header>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.hdr__toggle, .hdr__dropbtn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+    });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    document.querySelectorAll('.hdr [aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+  });
+  document.addEventListener('click', (e) => {
+    const drop = document.querySelector('.hdr__drop');
+    if (drop && !drop.contains(e.target as Node)) drop.querySelector('button')?.setAttribute('aria-expanded', 'false');
+  });
+</script>
+
+<style>
+  .hdr { position: sticky; top: 0; z-index: 40; background: var(--offwhite); border-bottom: 1px solid var(--line); }
+  .hdr__in { display: flex; align-items: center; justify-content: space-between; min-height: 84px; gap: var(--s-4); }
+  .hdr__home { text-decoration: none; display: inline-flex; }
+  .hdr__nav { display: flex; align-items: center; gap: var(--s-4); }
+  .hdr__list { list-style: none; padding: 0; display: flex; gap: var(--s-3); align-items: center; }
+  .hdr__link {
+    font: 500 0.9375rem/1 var(--sans); color: var(--graphite); text-decoration: none;
+    background: none; border: 0; padding: 0.6em 0; cursor: pointer;
+    border-bottom: 1px solid transparent;
+  }
+  .hdr__link:hover, .hdr__link[aria-current='page'] { color: var(--olive); border-bottom-color: var(--brass); }
+  .hdr__dropbtn::after { content: ''; display: inline-block; width: .4em; height: .4em; margin-left: .5em; border: solid currentColor; border-width: 0 1px 1px 0; transform: translateY(-.2em) rotate(45deg); transition: transform .2s var(--ease); }
+  .hdr__dropbtn[aria-expanded='true']::after { transform: translateY(.05em) rotate(-135deg); }
+
+  .hdr__drop { position: relative; }
+  .hdr__sub {
+    list-style: none; padding: var(--s-1) 0; margin: 0;
+    position: absolute; top: calc(100% + 18px); left: -1.25rem; min-width: 300px;
+    background: var(--offwhite); border: 1px solid var(--line); border-top: 2px solid var(--olive);
+    display: none;
+  }
+  .hdr__dropbtn[aria-expanded='true'] + .hdr__sub { display: block; }
+  .hdr__sub a { display: block; padding: .75rem 1.25rem; color: var(--olive); text-decoration: none; font-family: var(--serif); font-size: 1.1875rem; }
+  .hdr__sub a:hover { background: var(--mist-40); }
+
+  .hdr__toggle { display: none; }
+
+  @media (max-width: 980px) {
+    .hdr__in { min-height: 68px; flex-wrap: wrap; }
+    .hdr__toggle {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1em;
+      background: none; border: 1px solid var(--olive); border-radius: var(--radius-pill);
+      color: var(--olive); font: 500 0.875rem/1 var(--sans); cursor: pointer;
+    }
+    .hdr__nav { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: var(--s-3); padding: var(--s-2) 0 var(--s-4); }
+    .hdr__toggle[aria-expanded='true'] + .hdr__nav { display: flex; }
+    .hdr__list { flex-direction: column; align-items: stretch; gap: 0; }
+    .hdr__list > li { border-bottom: 1px solid var(--line); }
+    .hdr__link { display: block; width: 100%; text-align: left; padding: 1rem 0; font-size: 1.0625rem; border-bottom: 0; }
+    .hdr__sub { position: static; border: 0; min-width: 0; padding: 0 0 var(--s-2); }
+    .hdr__sub a { padding: .55rem 0 .55rem 1rem; font-size: 1.125rem; }
+  }
+</style>

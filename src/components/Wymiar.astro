@@ -1,0 +1,97 @@
+---
+// Linie wymiarowe przy zdjęciu, jak na rzucie: linie pomocnicze od narożników,
+// linia wymiarowa ze znacznikami na krańcach (nachylonymi pod kątem krawędzi sygnetu) i wartość.
+// Szerokość pod zdjęciem, wysokość z prawej (tylko na szerokich ekranach).
+// Rysują się w takt przewijania (--p: 0–1 ustawia skrypt); bez JS i przy ograniczonym ruchu są od razu pełne.
+interface Props {
+  pomieszczenie: string;
+  szerokosc: string;
+  wysokosc?: string;
+  powierzchnia?: string;
+}
+const { pomieszczenie, szerokosc, wysokosc, powierzchnia } = Astro.props;
+---
+<figure class="wym">
+  <div class="wym__img">
+    <slot />
+    {wysokosc && (
+      <div class="wym__v" aria-hidden="true">
+        <span class="wym__ext wym__ext--t"></span><span class="wym__ext wym__ext--b"></span>
+        <span class="wym__line"></span>
+        <i class="wym__tick wym__tick--a"></i><i class="wym__tick wym__tick--b"></i>
+        <span class="wym__val">{wysokosc}</span>
+      </div>
+    )}
+  </div>
+  <div class="wym__h" aria-hidden="true">
+    <span class="wym__ext wym__ext--l"></span><span class="wym__ext wym__ext--r"></span>
+    <span class="wym__line"></span>
+    <i class="wym__tick wym__tick--a"></i><i class="wym__tick wym__tick--b"></i>
+    <span class="wym__val">{szerokosc}</span>
+  </div>
+  <figcaption class="wym__cap">
+    {pomieszczenie}{powierzchnia && <> · {powierzchnia}</>}<span class="visually-hidden">, szerokość {szerokosc}{wysokosc && `, wysokość ${wysokosc}`}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .wym { --p: 1; --c: var(--olive); margin: 0; }
+  .wym__img { position: relative; }
+  /* kolejność rysowania: linie pomocnicze → linia wymiarowa od środka → znaczniki → wartość */
+  .wym__ext { position: absolute; background: var(--c); opacity: clamp(0, var(--p) * 5, .5); }
+  .wym__line { position: absolute; background: var(--c); }
+  .wym__tick { position: absolute; background: var(--c); width: 1.5px; height: 14px; opacity: clamp(0, (var(--p) - .85) * 7, 1); }
+  .wym__val {
+    position: absolute; background: var(--offwhite); color: var(--olive); padding: 0 .6em;
+    font: 500 var(--fs-label)/1.2 var(--sans); letter-spacing: .04em; white-space: nowrap;
+    opacity: clamp(0, (var(--p) - .45) * 3, 1);
+  }
+
+  /* Szerokość: pod zdjęciem */
+  .wym__h { position: relative; height: 30px; }
+  .wym__h .wym__ext { top: 2px; width: 1px; height: 24px; }
+  .wym__h .wym__ext--l { left: 0; }
+  .wym__h .wym__ext--r { right: 0; }
+  .wym__h .wym__line { left: 0; right: 0; top: 18px; height: 1px; transform: scaleX(var(--p)); }
+  .wym__h .wym__tick { top: 11px; transform: rotate(16.5deg); }
+  .wym__h .wym__tick--a { left: -.5px; }
+  .wym__h .wym__tick--b { right: -.5px; }
+  .wym__h .wym__val { left: 50%; top: 18px; translate: -50% -50%; }
+
+  /* Wysokość: z prawej strony zdjęcia, w marginesie strony */
+  .wym__v { position: absolute; top: 0; bottom: 0; right: -38px; width: 30px; }
+  .wym__v .wym__ext { left: -6px; height: 1px; width: 26px; }
+  .wym__v .wym__ext--t { top: 0; }
+  .wym__v .wym__ext--b { bottom: 0; }
+  .wym__v .wym__line { top: 0; bottom: 0; left: 12px; width: 1px; transform: scaleY(var(--p)); }
+  .wym__v .wym__tick { left: 12px; transform: rotate(106.5deg); }
+  .wym__v .wym__tick--a { top: -7px; }
+  .wym__v .wym__tick--b { bottom: -7px; }
+  .wym__v .wym__val { left: 12px; top: 50%; translate: -50% -50%; writing-mode: vertical-rl; rotate: 180deg; padding: .6em 0; }
+
+  .wym__cap { margin-top: var(--s-1); text-align: center; font-size: var(--fs-small); color: var(--olive); }
+
+  @media (max-width: 1099px) { .wym__v { display: none; } }
+</style>
+
+<script>
+  // Postęp: 0, gdy zdjęcie wjeżdża od dołu okna; 1, gdy jego dolna krawędź dojdzie do 85% wysokości okna.
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const figs = [...document.querySelectorAll<HTMLElement>('figure.wym')];
+  if (!still && figs.length) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const vh = innerHeight;
+      for (const f of figs) {
+        const r = f.querySelector('.wym__img')!.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (vh - r.top) / (r.height + vh * 0.15)));
+        f.style.setProperty('--p', p.toFixed(3));
+      }
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll, { passive: true });
+    update();
+  }
+</script>

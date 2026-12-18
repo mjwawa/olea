@@ -1,0 +1,183 @@
+---
+// Jak działa duet w projekcie: dwa tory (projektant / Ekspert Kliniczny) biegną równolegle przez etapy.
+// Na desktopie tory to dwie linie; w punkcie kontrolnym schodzą się w jeden węzeł
+// (pod kątem fasetki sygnetu) — projekt nie idzie dalej bez zgody eksperta.
+// Linie rysują się od lewej w takt przewijania (--p ustawia skrypt; bez JS są pełne).
+// Etapy to realna sekwencja — numeracja niesie informację.
+const stages = [
+  {
+    name: 'Ocena lokalu',
+    designer: 'Mierzy lokal i sprawdza, co da się z nim zrobić.',
+    expert: 'Sprawdza, czy zmieszczą się tu Twoje zabiegi: wentylacja, instalacje, wysokość, dojście dla pacjentów.',
+    check: true,
+  },
+  {
+    name: 'Rozmowa o tym, jak pracujesz',
+    designer: 'Zamienia ustalenia w pierwszy układ pomieszczeń.',
+    expert: 'Spisuje z Tobą zabiegi, sprzęt i to, którędy chodzą pacjenci i zespół.',
+    check: false,
+  },
+  {
+    name: 'Koncepcja',
+    designer: 'Proponuje wygląd wnętrza, materiały i całą drogę pacjenta.',
+    expert: 'Sprawdza, czy przy takim wnętrzu wygodnie się pracuje i czy sprzęt nie wchodzi sobie w drogę.',
+    check: true,
+  },
+  {
+    name: 'Projekt do budowy',
+    designer: 'Rysuje wszystko, czego potrzebuje wykonawca.',
+    expert: 'Sprawdza przepisy sanepidu punkt po punkcie, zanim dokumenty trafią do urzędu.',
+    check: true,
+  },
+  {
+    name: 'Budowa i odbiór',
+    designer: 'Pilnuje, żeby budowa szła zgodnie z projektem.',
+    expert: 'Przygotowuje miejsce do odbioru i do pierwszego dnia pracy zespołu.',
+    check: false,
+  },
+];
+const fixes = [
+  'Umywalka po złej stronie fotela',
+  'Zużyte narzędzia niesione przez czystą strefę',
+  'Gniazdka nie tam, gdzie stanie urządzenie',
+  'Z poczekalni widać, co dzieje się w gabinecie',
+  'Asystentka nie ma gdzie stanąć',
+];
+---
+<div class="df">
+  <ul class="df__legend" aria-label="Legenda">
+    <li><i class="df__sw df__sw--d" aria-hidden="true"></i>Projektant</li>
+    <li><i class="df__sw df__sw--e" aria-hidden="true"></i>Ekspert Kliniczny</li>
+    <li><i class="df__sw df__sw--gate" aria-hidden="true"></i>Punkt kontrolny: bez zgody eksperta projekt nie idzie dalej</li>
+  </ul>
+
+  <ol class="df__stages" style={`--n:${stages.length}`}>
+    {stages.map((s, i) => (
+      <li class:list={['df__st', { 'df__st--gate': s.check }]} style={`--i:${i}`}>
+        <h3 class="df__name"><span class="df__n" aria-hidden="true">{i + 1}</span>{s.name}</h3>
+        <p class="df__d"><span class="df__who">Projektant</span>{s.designer}</p>
+        <div class="df__lane" aria-hidden="true">
+          {s.check ? (
+            <>
+              <span class="df__l df__l--d df__l--a"></span><span class="df__l df__l--d df__l--b"></span>
+              <span class="df__l df__l--e df__l--a"></span><span class="df__l df__l--e df__l--b"></span>
+              <svg class="df__join" viewBox="0 0 148 90">
+                <path class="df__jd" d="M0 22L74 45L148 22" />
+                <path class="df__je" d="M0 68L74 45L148 68" />
+                <circle class="df__node" cx="74" cy="45" r="9" />
+                <path class="df__tick" d="M69.5 45.5l3 3l6-7" />
+              </svg>
+            </>
+          ) : (
+            <><span class="df__l df__l--d"></span><span class="df__l df__l--e"></span></>
+          )}
+        </div>
+        <p class="df__e"><span class="df__who">Ekspert Kliniczny</span>{s.expert}</p>
+        {s.check && <p class="df__gate">Punkt kontrolny: bez zgody eksperta projekt nie idzie dalej</p>}
+      </li>
+    ))}
+  </ol>
+
+  <aside class="df__fixes">
+    <div class="df__fixes-h">
+      <h3>Co najczęściej poprawia ekspert</h3>
+      <p>Błędy, których nie widać na wizualizacji, a które wychodzą w pierwszym tygodniu pracy.</p>
+    </div>
+    <ul>{fixes.map((f) => <li>{f}</li>)}</ul>
+  </aside>
+</div>
+
+<style>
+  .df { --d: var(--olive); --e: var(--rys-acc); --p: 1; }
+
+  /* Legenda */
+  .df__legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); font-size: var(--fs-small); color: var(--olive); margin-bottom: var(--s-4); }
+  .df__legend li { display: inline-flex; align-items: center; gap: .6rem; }
+  .df__sw { display: inline-block; width: 28px; height: 2px; }
+  .df__sw--d { background: var(--d); }
+  .df__sw--e { background: var(--e); }
+  .df__sw--gate { width: 14px; height: 14px; border-radius: 50%; background: var(--olive); }
+
+  /* Etapy: kolumny z wierszami wyrównanymi w poprzek (subgrid) */
+  .df__stages {
+    list-style: none; padding: 0;
+    display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    grid-template-rows: auto auto 90px auto auto;
+    border-top: 1px solid var(--olive);
+  }
+  .df__st { grid-row: span 5; display: grid; grid-template-rows: subgrid; row-gap: 0; }
+  .df__st + .df__st .df__name, .df__st + .df__st .df__d, .df__st + .df__st .df__e { border-left: 1px solid var(--line); }
+  .df__name { padding: var(--s-3) var(--s-2) var(--s-2); font-size: 1.25rem; line-height: 1.2; display: flex; gap: .6rem; align-items: baseline; }
+  .df__n { flex: none; width: 1.8rem; height: 1.8rem; border: 1px solid var(--olive); border-radius: var(--radius-pill); display: inline-grid; place-items: center; font-size: .9375rem; transform: translateY(-.1rem); }
+  .df__d { padding: 0 var(--s-2) var(--s-2); align-self: end; font-size: .9375rem; }
+  .df__e { padding: var(--s-2) var(--s-2) var(--s-3); font-size: .9375rem; }
+  .df__who, .df__gate { display: none; }
+
+  /* Tory: projektant (y=22) i ekspert (y=68). Odsłaniają się kolumna po kolumnie. */
+  .df__lane {
+    --l: clamp(0, var(--p) * var(--n) - var(--i), 1);
+    position: relative;
+    clip-path: inset(-12px calc((1 - var(--l)) * 100%) -12px 0);
+  }
+  .df__l { position: absolute; left: 0; right: 0; height: 2px; }
+  .df__l--d { top: 21px; background: var(--d); }
+  .df__l--e { top: 67px; background: var(--e); }
+  /* w punkcie kontrolnym tory dochodzą do węzła z obu stron */
+  .df__l--a { right: calc(50% + 74px); }
+  .df__l--b { left: calc(50% + 74px); }
+  .df__join { position: absolute; top: 0; left: calc(50% - 74px); width: 148px; height: 90px; overflow: visible; }
+  .df__jd, .df__je { fill: none; stroke-width: 2; stroke-linejoin: miter; }
+  .df__jd { stroke: var(--d); }
+  .df__je { stroke: var(--e); }
+  .df__node { fill: var(--olive); opacity: clamp(0, (var(--l) - .5) * 8, 1); transition: opacity .2s; }
+  .df__tick { fill: none; stroke: var(--offwhite); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; opacity: clamp(0, (var(--l) - .5) * 8, 1); }
+
+  /* Co poprawia ekspert: ciemny pas pod schematem */
+  .df__fixes { margin-top: var(--s-5); background: var(--olive); color: var(--mist); padding: var(--s-5); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--s-5); }
+  .df__fixes h3 { color: var(--offwhite); font-size: var(--fs-h3); }
+  .df__fixes-h p { margin-top: var(--s-2); }
+  .df__fixes ul { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--s-4); align-content: start; }
+  .df__fixes li { display: flex; gap: .8rem; align-items: baseline; padding: .8rem 0; border-bottom: 1px solid var(--line-dark); color: var(--offwhite); }
+  /* znacznik poprawki: krótki skos pod kątem krawędzi sygnetu */
+  .df__fixes li::before { content: ''; flex: none; width: 1.5px; height: 14px; background: var(--mist); transform: rotate(16.5deg) translateY(2px); }
+
+  /* Tablet i telefon: etapy jeden pod drugim, tory jako opisy */
+  @media (max-width: 999px) {
+    .df__legend { display: none; }
+    .df__stages { grid-template-columns: 1fr; grid-template-rows: none; }
+    .df__st { grid-row: auto; display: block; padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
+    .df__st + .df__st .df__name, .df__st + .df__st .df__d, .df__st + .df__st .df__e { border-left: 0; }
+    .df__name, .df__d, .df__e { padding: 0; }
+    .df__d, .df__e { margin-top: var(--s-2); padding-left: var(--s-2); border-left: 2px solid var(--d) !important; }
+    .df__e { border-left-color: var(--e) !important; }
+    .df__who { display: block; font-size: var(--fs-small); font-weight: 600; color: var(--olive); margin-bottom: .2rem; }
+    .df__lane { display: none; }
+    .df__gate { display: flex; gap: .5rem; align-items: center; margin-top: var(--s-2); font-size: var(--fs-small); font-weight: 500; color: var(--olive); }
+    .df__gate::before { content: ''; flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--olive); }
+    .df__fixes { grid-template-columns: 1fr; padding: var(--s-4) var(--s-3); gap: var(--s-3); }
+    .df__fixes ul { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  // Tory rysują się od lewej: 0, gdy schemat wjeżdża od dołu okna; 1, gdy jego środek dojdzie do 40% wysokości okna.
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lists = [...document.querySelectorAll<HTMLElement>('.df__stages')];
+  if (!still && lists.length) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const vh = innerHeight;
+      for (const ol of lists) {
+        const r = ol.getBoundingClientRect();
+        // start: góra schematu na dole okna; koniec: środek schematu na 40% wysokości okna
+        const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.6 + r.height / 2)));
+        ol.style.setProperty('--p', p.toFixed(3));
+      }
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll, { passive: true });
+    update();
+  }
+</script>

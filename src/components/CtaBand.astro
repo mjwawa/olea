@@ -1,0 +1,26 @@
+---
+import Button from './Button.astro';
+interface Props { title?: string; text?: string }
+const {
+  title = 'Opowiedz nam o swoim projekcie',
+  // Czas odpowiedzi dopisać po potwierdzeniu przez studio.
+  text = 'Zacznijmy od konsultacji. Porozmawiamy o lokalu, zabiegach i terminie otwarcia, a jeśli coś się nie spina, powiemy to od razu.',
+} = Astro.props;
+---
+<section class="band on-dark">
+  <div class="wrap band__in">
+    <div>
+      <h2 class="band__t">{title}</h2>
+      <p class="band__x">{text}</p>
+      <div class="band__cta"><Button href="/kontakt" variant="light">Umów konsultację</Button></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .band { padding: var(--s-6) 0; overflow: hidden; }
+  .band__in { display: grid; grid-template-columns: 1fr; gap: var(--s-5); align-items: center; }
+  .band__t { max-width: 16ch; }
+  .band__x { margin-top: var(--s-3); color: var(--mist); }
+  .band__cta { margin-top: var(--s-4); }
+</style>

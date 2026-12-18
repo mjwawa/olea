@@ -1,0 +1,42 @@
+---
+// Bramki segmentów: każda persona wybiera swoją ścieżkę.
+const gates = [
+  { href: '/projektowanie-klinik-medycyny-estetycznej', name: 'Kliniki medycyny estetycznej', text: 'Gabinety zabiegowe i strefa laserowa zaplanowane pod Twoje zabiegi.' },
+  { href: '/projektowanie-prywatnych-placowek-medycznych', name: 'Prywatne placówki medyczne', text: 'Gabinety pod specjalizację i standard, który powtórzysz w kolejnej placówce.' },
+  { href: '/projektowanie-spa-beauty-wellness', name: 'SPA, beauty i wellness', text: 'Salony, day spa i studia wellness, które dobrze wyglądają i przechodzą odbiór.' },
+];
+---
+<ul class="gates">
+  {gates.map((g) => (
+    <li>
+      <a class="gate" href={g.href}>
+        <span class="gate__name">{g.name}</span>
+        <span class="gate__text">{g.text}</span>
+        <span class="gate__go" aria-hidden="true"></span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  /* Na ciemnej sekcji: duża szeryfowa nazwa, krótki opis, jedna cienka kreska między wierszami */
+  .gates { list-style: none; padding: 0; }
+  .gates li + li { border-top: 1px solid var(--line-dark); }
+  .gate {
+    display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr) 56px; gap: var(--s-4); align-items: center;
+    padding: var(--s-4) 0; text-decoration: none; color: var(--mist);
+  }
+  .gate:hover { color: var(--offwhite); }
+  .gate__name { font-family: var(--serif); font-size: clamp(2rem, 1.3rem + 2.4vw, 3.5rem); color: var(--offwhite); line-height: 1.02; transition: transform .4s var(--ease); }
+  .gate:hover .gate__name { transform: translateX(.4rem); }
+  .gate__text { font-size: 1rem; max-width: 34ch; }
+  .gate__go { width: 56px; height: 56px; border: 1px solid rgb(221 227 220 / .5); border-radius: var(--radius-pill); position: relative; transition: background-color .25s var(--ease); }
+  .gate__go::after { content: ''; position: absolute; inset: 0; margin: auto; width: 10px; height: 10px; border: solid var(--offwhite); border-width: 1px 1px 0 0; transform: translateX(-2px) rotate(45deg); }
+  .gate:hover .gate__go { background: var(--offwhite); }
+  .gate:hover .gate__go::after { border-color: var(--olive); }
+  @media (max-width: 760px) {
+    .gate { grid-template-columns: 1fr 44px; gap: var(--s-1) var(--s-2); padding-block: var(--s-3); }
+    .gate__text { grid-column: 1; }
+    .gate__go { grid-column: 2; grid-row: 1 / span 2; width: 44px; height: 44px; }
+  }
+</style>

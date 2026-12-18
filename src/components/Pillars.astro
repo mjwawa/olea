@@ -1,0 +1,30 @@
+---
+// Trzy filary USP — równorzędne, więc bez numeracji. Każdy z mini-rzutem.
+import RzutGabinet from './rysunki/RzutGabinet.astro';
+import RzutStrefy from './rysunki/RzutStrefy.astro';
+import RzutSciezkaMini from './rysunki/RzutSciezkaMini.astro';
+const pillars = [
+  { pl: 'Wygodna praca', text: 'Fotel, laser i miejsce dla asystentki planujemy przed pierwszą wizualizacją. Po otwarciu niczego nie przestawiasz.', href: '/podejscie#operational-ready', Rys: RzutGabinet },
+  { pl: 'Spokojny odbiór', text: 'Przepisy sanepidu są w projekcie od pierwszego szkicu, nie na końcu.', href: '/podejscie#regulatory-peace-of-mind', Rys: RzutStrefy },
+  { pl: 'Pacjent, który wraca', text: 'Projektujemy całą wizytę: od drzwi, przez poczekalnię, po wyjście.', href: '/podejscie#patient-experience-engineering', Rys: RzutSciezkaMini },
+];
+---
+<ul class="pil">
+  {pillars.map((p) => (
+    <li class="pil__item">
+      <div class="pil__rys"><p.Rys /></div>
+      <h3 class="pil__pl"><a href={p.href}>{p.pl}</a></h3>
+      <p class="pil__text">{p.text}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .pil { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-6) var(--s-5); }
+  .pil__item { display: flex; flex-direction: column; }
+  .pil__rys { max-width: 280px; margin-bottom: var(--s-4); }
+  .pil__pl a { color: inherit; text-decoration: none; }
+  .pil__pl a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+  .pil__text { margin-top: var(--s-2); max-width: 32ch; }
+  @media (max-width: 860px) { .pil { grid-template-columns: 1fr; } .pil__rys { max-width: 220px; } }
+</style>

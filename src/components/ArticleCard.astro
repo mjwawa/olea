@@ -1,0 +1,22 @@
+---
+interface Props { href: string; category: string; title: string; excerpt: string; date: string; expert?: boolean }
+const { href, category, title, excerpt, date, expert = false } = Astro.props;
+---
+<article class="art">
+  <p class="art__meta"><span class="label">{category}</span>{expert && <span class="art__exp">Tekst Eksperta Klinicznego</span>}</p>
+  <h3 class="art__t"><a href={href}>{title}</a></h3>
+  <p class="art__x">{excerpt}</p>
+  <time class="art__d">{date}</time>
+</article>
+
+<style>
+  .art { border-top: 1px solid var(--olive); padding-top: var(--s-2); display: flex; flex-direction: column; position: relative; }
+  .art__meta { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: baseline; }
+  .art__exp { font-size: var(--fs-label); color: var(--olive); }
+  .art__t { font-size: 1.5rem; margin-top: var(--s-1); }
+  .art__t a { color: inherit; text-decoration: none; }
+  .art__t a::after { content: ''; position: absolute; inset: 0; }
+  .art:hover .art__t a { text-decoration: underline; text-decoration-thickness: 1px; }
+  .art__x { margin-top: var(--s-1); font-size: 1rem; }
+  .art__d { margin-top: var(--s-2); font-size: var(--fs-label); color: var(--graphite); opacity: .75; }
+</style>

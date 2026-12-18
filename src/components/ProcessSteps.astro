@@ -1,0 +1,140 @@
+---
+// Proces to realna sekwencja — tu numeracja niesie informację.
+// Kroki łączy łamana linia (kąty z sygnetu). Rysuje się do linii czytania (60% okna),
+// a krok, do którego dotarła, zostaje zaznaczony — widać, w którym miejscu procesu jesteś.
+// Bez JS zostaje zwykła pionowa kreska między numerami.
+import SzkicEtapu from './rysunki/SzkicEtapu.astro';
+interface Step { title: string; text: string; output: string }
+interface Props { steps: Step[]; sketches?: boolean }
+const { steps, sketches = false } = Astro.props;
+---
+<div class="proc-w">
+<svg class="proc__line" aria-hidden="true" focusable="false">
+  <path class="proc__guide" />
+  <path class="proc__ink" pathLength="1" />
+</svg>
+<ol class:list={['proc', { 'proc--sk': sketches }]}>
+  {steps.map((s, i) => (
+    <li class="proc__step">
+      <span class="proc__n" aria-hidden="true">{i + 1}</span>
+      <div>
+        <h3 class="proc__t">{s.title}</h3>
+        <p class="proc__x">{s.text}</p>
+        <p class="proc__o"><span>Dostajesz:</span> {s.output}</p>
+      </div>
+      {sketches && <div class="proc__sk"><SzkicEtapu etap={i} /></div>}
+    </li>
+  ))}
+</ol>
+</div>
+
+<style>
+  .proc-w { position: relative; }
+  .proc { list-style: none; padding: 0; counter-reset: none; position: relative; }
+  .proc__step { display: grid; grid-template-columns: 72px 1fr; gap: var(--s-3); padding: var(--s-3) 0; position: relative; }
+  .proc__step:not(:last-child)::before { content: ''; position: absolute; left: 23px; top: calc(var(--s-3) + 48px); bottom: calc(var(--s-3) * -1); width: 1px; background: var(--line); }
+  .proc__n {
+    position: relative; z-index: 1;
+    width: 48px; height: 48px; border-radius: var(--radius-pill); border: 1px solid var(--olive);
+    display: grid; place-items: center; font-family: var(--serif); font-size: 1.375rem; color: var(--olive); background: var(--offwhite);
+    transition: background-color .35s var(--ease), color .35s var(--ease);
+  }
+  .proc--sk .proc__step { grid-template-columns: 72px 1fr 150px; }
+  .proc__sk { max-width: 150px; padding-top: .25rem; }
+  .proc__t { font-size: var(--fs-h4); }
+  .proc__x { margin-top: var(--s-1); }
+  .proc__o { margin-top: var(--s-1); font-size: var(--fs-small); color: var(--olive); }
+  .proc__o span { color: var(--brass); font-weight: 500; }
+
+  /* Łamana linia procesu (włącza ją skrypt: klasa proc--live) */
+  .proc__line { display: none; position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .proc--live .proc__line { display: block; }
+  .proc--live .proc__step::before { display: none; }
+  .proc__line + .proc { position: relative; }
+  .proc__guide { fill: none; stroke: var(--line); stroke-width: 1; }
+  .proc__ink { fill: none; stroke: var(--olive); stroke-width: 1.5; stroke-linejoin: miter; stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--p, 1)); }
+  /* krok, do którego dotarła linia */
+  .proc__step.is-reached .proc__n { background: var(--olive); color: var(--offwhite); }
+
+  @media (max-width: 560px) {
+    .proc__step, .proc--sk .proc__step { grid-template-columns: 48px 1fr; gap: var(--s-2); }
+    .proc__sk { grid-column: 2; max-width: 130px; }
+  }
+</style>
+
+<script>
+  // Odcinek między krokami: strome zejście w prawo i powrót w lewo do osi numerów,
+  // pod kątem krawędzi sygnetu (112/377 px w poziomie na 1 px w dół).
+  const STEEP = 112 / 377;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  for (const box of document.querySelectorAll<HTMLElement>('.proc-w')) {
+    const ol = box.querySelector<HTMLOListElement>('ol.proc')!;
+    const svg = box.querySelector<SVGSVGElement>('.proc__line')!;
+    const guide = svg.querySelector<SVGPathElement>('.proc__guide')!;
+    const ink = svg.querySelector<SVGPathElement>('.proc__ink')!;
+    const steps = [...ol.querySelectorAll<HTMLLIElement>('.proc__step')];
+    const nums = steps.map((li) => li.querySelector<HTMLElement>('.proc__n')!);
+    if (nums.length < 2) continue;
+    box.classList.add('proc--live');
+
+    // punkty łamanej w układzie kontenera
+    let pts: { x: number; y: number }[] = [];
+    let lens: number[] = [];
+    let total = 0;
+    let olTop = 0;
+    let centers: number[] = [];
+
+    const layout = () => {
+      const base = box.getBoundingClientRect();
+      olTop = base.top + scrollY;
+      pts = [];
+      centers = [];
+      nums.forEach((n, i) => {
+        const r = n.getBoundingClientRect();
+        const cx = r.left - base.left + r.width / 2;
+        const top = r.top - base.top, bottom = r.bottom - base.top;
+        centers.push(top + r.height / 2);
+        if (i > 0) pts.push({ x: cx, y: top });
+        if (i < nums.length - 1) {
+          const nextTop = nums[i + 1].getBoundingClientRect().top - base.top;
+          const mid = (bottom + nextTop) / 2;
+          // załamanie: odchylenie w prawo zależne od długości odcinka, ale mieści się w kolumnie numerów
+          const kink = Math.min(STEEP * (mid - bottom), r.width * 0.45);
+          pts.push({ x: cx, y: bottom }, { x: cx + kink, y: mid });
+        }
+      });
+      const d = pts.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('');
+      guide.setAttribute('d', d);
+      ink.setAttribute('d', d);
+      lens = pts.slice(1).map((p, i) => Math.hypot(p.x - pts[i].x, p.y - pts[i].y));
+      total = lens.reduce((a, b) => a + b, 0);
+    };
+
+    const update = () => {
+      if (still) {
+        box.style.setProperty('--p', '1');
+        return;
+      }
+      // linia czytania (60% okna) w układzie kontenera
+      const read = scrollY + innerHeight * 0.6 - olTop;
+      let done = 0;
+      for (let i = 1; i < pts.length; i++) {
+        const a = pts[i - 1], b = pts[i];
+        const f = b.y === a.y ? (read >= b.y ? 1 : 0) : Math.min(1, Math.max(0, (read - a.y) / (b.y - a.y)));
+        done += f * lens[i - 1];
+      }
+      box.style.setProperty('--p', (total ? done / total : 0).toFixed(4));
+      // pierwszy krok jest „osiągnięty”, gdy linia czytania minie jego środek
+      steps.forEach((li, i) => li.classList.toggle('is-reached', read >= centers[i]));
+    };
+
+    let ticking = false;
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); } };
+    const onResize = () => { layout(); update(); };
+    onResize();
+    addEventListener('load', onResize);
+    addEventListener('resize', onResize, { passive: true });
+    addEventListener('scroll', onScroll, { passive: true });
+  }
+</script>

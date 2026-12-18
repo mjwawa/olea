@@ -1,0 +1,116 @@
+---
+// Strona główna — struktura wg olea_architektura_strony.html, sekcja 02.
+// Zajawka „Wiedza” dojdzie w Etapie 2 razem z blogiem.
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Contrast from '../components/Contrast.astro';
+import Prowadnica from '../components/Prowadnica.astro';
+import Pillars from '../components/Pillars.astro';
+import Duo from '../components/Duo.astro';
+import ProjectTile from '../components/ProjectTile.astro';
+import SegmentGates from '../components/SegmentGates.astro';
+import Quote from '../components/Quote.astro';
+import Przyklad from '../components/Przyklad.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE, TYP_LABEL } from '../data/site';
+
+const featured = (await getCollection('realizacje', ({ data }) => data.wyrozniona))
+  .sort((a, b) => a.data.kolejnosc - b.data.kolejnosc)
+  .slice(0, 3);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE.name,
+  url: SITE.url,
+  logo: `${SITE.url}/favicon.svg`,
+  slogan: SITE.claim,
+  email: SITE.email,
+  address: { '@type': 'PostalAddress', addressLocality: SITE.city, addressCountry: 'PL' },
+  areaServed: 'PL',
+  knowsAbout: ['projektowanie klinik medycyny estetycznej', 'projektowanie placówek medycznych', 'projektowanie salonów kosmetycznych', 'projektowanie SPA i wellness', 'wymogi sanitarne gabinetów zabiegowych'],
+};
+---
+<Base
+  title="Olea Studio · Projektowanie klinik, placówek medycznych i salonów beauty"
+  description="Architektura wnętrz klinik medycyny estetycznej, prywatnych placówek medycznych, salonów beauty, SPA i wellness. Projekt przygotowany pod procedury i odbiór sanepidu. Designed by Artists, Verified by Practitioners."
+  jsonLd={jsonLd}
+>
+  <!-- Lewa krawędź kryształu w hero przedłuża się i prowadzi do karty „Ładne wnętrze to za mało”.
+       Stoi na początku main (pozycjonowana absolutnie), żeby nie psuć reguł odstępów między sekcjami. -->
+  <Prowadnica from=".hero__win svg" fromPoint="365.22 605.33" to=".ct__card" toAt={0.78} />
+
+  <Hero
+    title="Projektujemy kliniki i salony, do których chce się wracać"
+    lead="Jesteśmy architektami wnętrz od klinik, gabinetów i salonów beauty. Zanim projekt trafi na budowę, sprawdza go ktoś, kto sam latami pracował w klinice."
+    image="/img/realizacje/przyklad-klinika-estetyczna/glowne-1200.webp"
+    imageAlt="Wizualizacja gabinetu zabiegowego kliniki medycyny estetycznej"
+  />
+
+  <section class="sec sec--ct" aria-label="Dlaczego Olea Studio">
+    <Contrast />
+  </section>
+
+  <section class="sec dark" aria-labelledby="h-segmenty">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 id="h-segmenty">Dla kogo projektujemy</h2>
+        <p class="sec__note">Tylko miejsca, w których odbywają się zabiegi. Nie robimy mieszkań, biur ani restauracji.</p>
+      </div>
+      <SegmentGates />
+    </div>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="h-podejscie">
+    <div class="sec__head">
+      <h2 id="h-podejscie">Na co patrzymy w&nbsp;każdym projekcie</h2>
+      <a class="sec__link" href="/podejscie">Nasze podejście</a>
+    </div>
+    <Pillars />
+  </section>
+
+  <section class="sec tint" aria-labelledby="h-realizacje">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 id="h-realizacje">Co już zaprojektowaliśmy</h2>
+        <a class="sec__link" href="/realizacje">Wszystkie realizacje</a>
+      </div>
+      <div class="tiles">
+        {featured.map((r, i) => (
+          <ProjectTile
+            href={`/realizacje/${r.id}`}
+            type={TYP_LABEL[r.data.typ]}
+            title={`${r.data.tytul}, ${r.data.metraz} m²`}
+            challenge={r.data.wyzwanie}
+            image={r.data.zdjecie}
+            alt={r.data.zdjecieAlt}
+            example={r.data.przyklad}
+            big={i === 0}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap" aria-label="Duet">
+    <Duo />
+  </section>
+
+  <section class="sec wrap quote-sec" aria-label="Referencja">
+    <Przyklad text="Cytat przykładowy, do zastąpienia referencją klienta" />
+    <Quote quote="„Pierwszy raz architekt zapytał mnie, ile trwa zabieg i gdzie stoi asystentka. Odbiór przeszliśmy bez jednej poprawki.”" name="Imię Nazwisko" role="Właścicielka kliniki medycyny estetycznej" big />
+  </section>
+
+  <div class="sec">
+    <CtaBand />
+  </div>
+</Base>
+
+<style>
+  /* Asymetria zamiast trzech równych kafli: pierwsza realizacja duża, dwie obok jedna pod drugą */
+  .tiles { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); grid-template-rows: auto auto; gap: var(--s-5) var(--s-5); }
+  .tiles > :global(:first-child) { grid-row: span 2; }
+  .quote-sec { display: grid; justify-items: center; text-align: center; gap: var(--s-3); }
+  @media (max-width: 860px) { .tiles { grid-template-columns: 1fr; } .tiles > :global(:first-child) { grid-row: auto; } }
+</style>

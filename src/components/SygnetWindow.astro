@@ -1,0 +1,47 @@
+---
+// Motyw przewodni: zdjęcie realizacji wpisane w kontur sygnetu,
+// fasetki sygnetu nałożone jak ołowiane linie witraża.
+// Bez `src` pokazuje kreskowanie (miejsce na zdjęcie z sesji).
+import { img } from '../lib/img';
+interface Props { src?: string; alt?: string; class?: string }
+const { alt = '', class: cls } = Astro.props;
+const src = img(Astro.props.src);
+const id = `sw-${Math.random().toString(36).slice(2, 8)}`;
+const LEAD = 'M552.42 877.81L714.95 894.06L833.87 777.30L813.05 452.47L477.27 228.62L365.22 605.33ZM806.13 766.70L715.61 855.57L649.95 671.71L649.84 670.84L649.27 669.81L604.08 543.30L787.67 478.65ZM488.58 737.21L628.50 691.94L690.11 864.44L567.58 852.19ZM486.17 293.42L619.41 666.50L472.63 713.99L394.78 600.67ZM595.00 517.87L511.42 283.84L770.03 456.24Z';
+---
+<figure class:list={['sw', cls]}>
+  <svg viewBox="365 228 469 666" role={src ? 'img' : undefined} aria-label={src ? alt : undefined} aria-hidden={src ? undefined : 'true'}>
+    <defs>
+      <clipPath id={`${id}-clip`}>
+        <polygon points="552.42,877.81 714.95,894.06 833.87,777.30 813.05,452.47 477.27,228.62 365.22,605.33" />
+      </clipPath>
+      <pattern id={`${id}-hatch`} width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+        <rect width="14" height="14" fill="#DDE3DC" />
+        <rect width="1.2" height="14" fill="#1F3D2E" fill-opacity=".14" />
+      </pattern>
+    </defs>
+    <g clip-path={`url(#${id}-clip)`}>
+      {src
+        ? <image class="sw__img" href={src} x="365" y="228" width="469" height="666" preserveAspectRatio="xMidYMid slice" />
+        : <rect x="365" y="228" width="469" height="666" fill={`url(#${id}-hatch)`} />}
+    </g>
+    <path class="sw__lead" fill-rule="evenodd" d={LEAD} />
+    <!-- Wejście: najpierw rysuje się kontur, potem wypełnia ołowiana linia -->
+    <path class="sw__draw" d={LEAD} pathLength="1" aria-hidden="true" />
+  </svg>
+  {!src && <figcaption class="sw__ph">Miejsce na zdjęcie realizacji</figcaption>}
+</figure>
+
+<style>
+  .sw { position: relative; margin: 0; }
+  .sw svg { width: 100%; height: auto; overflow: visible; }
+  /* Wejście (jedyna animacja przy wczytaniu strony): kontur rysuje się jak kreska
+     na rzucie, ołów się wypełnia, zdjęcie wyłania się z wnętrza */
+  .sw__lead { fill: var(--olive); animation: sw-fade .6s var(--ease) .9s both; }
+  .sw__draw { fill: none; stroke: var(--olive); stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1; animation: sw-draw 1.2s var(--ease) both, sw-fade .4s linear 1.3s reverse both; }
+  .sw__img { animation: sw-settle 1.4s var(--ease) .7s both; transform-origin: center; transform-box: fill-box; }
+  @keyframes sw-draw { to { stroke-dashoffset: 0; } }
+  @keyframes sw-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes sw-settle { from { opacity: 0; transform: scale(1.08); } to { opacity: 1; transform: none; } }
+  .sw__ph { margin-top: var(--s-1); font-size: var(--fs-label); color: var(--olive); opacity: .7; }
+</style>

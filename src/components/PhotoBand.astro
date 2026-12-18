@@ -1,0 +1,20 @@
+---
+// Przełamanie: jedno panoramiczne ujęcie wnętrza od krawędzi do krawędzi.
+// Bez pliku zdjęcia nie renderuje niczego (nie pokazujemy pustego pasa).
+import { img, srcset } from '../lib/img';
+interface Props { src: string; alt: string }
+const src = img(Astro.props.src);
+const set = srcset(Astro.props.src);
+const { alt } = Astro.props;
+---
+{src && (
+  <figure class="pb sec zoom-box">
+    <img data-zoom src={src} srcset={set} sizes="100vw" alt={alt} loading="lazy" decoding="async" />
+  </figure>
+)}
+
+<style>
+  .pb { margin: 0; }
+  .pb img { display: block; width: 100%; aspect-ratio: 21 / 8; object-fit: cover; }
+  @media (max-width: 760px) { .pb img { aspect-ratio: 4 / 3; } }
+</style>

@@ -1,0 +1,36 @@
+---
+// Sylwetka osoby z duetu: portret, rola, bio + slot na szczegóły (oś doświadczenia, kompetencje).
+import Przyklad from './Przyklad.astro';
+interface Props { id: string; side: string; role: string; name: string; photo?: string; example?: boolean; reverse?: boolean }
+const { id, side, role, name, photo, example = false, reverse = false } = Astro.props;
+---
+<article class:list={['per', { 'per--rev': reverse }]} id={id} aria-labelledby={`${id}-h`}>
+  <div class="per__media">
+    {photo
+      ? <img src={photo} alt={`${role}: ${name}`} loading="lazy" decoding="async" />
+      : <div class="photo-ph per__ph" aria-hidden="true">portret, fotografia reportażowa</div>}
+  </div>
+  <div class="per__body">
+    <p class="per__side">{side}</p>
+    <h2 class="per__role" id={`${id}-h`}>{role}</h2>
+    <p class="per__name">{name} {example && <Przyklad text="do uzupełnienia" />}</p>
+    <div class="per__bio"><slot /></div>
+  </div>
+</article>
+
+<style>
+  .per { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-6); align-items: start; }
+  .per--rev .per__media { order: 2; }
+  .per__media img, .per__ph { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); }
+  .per__side { font-family: var(--serif); font-style: italic; font-size: 1.25rem; color: var(--brass); }
+  .per__role { margin-top: .25rem; }
+  .per__name { margin-top: var(--s-1); font-weight: 500; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  .per__bio { margin-top: var(--s-4); display: grid; gap: var(--s-2); }
+  @media (max-width: 860px) {
+    /* na telefonie portret niższy, żeby nie zajmował całego ekranu */
+    .per__media img, .per__ph { aspect-ratio: 4 / 3; }
+    .per { grid-template-columns: 1fr; gap: var(--s-4); }
+    .per--rev .per__media { order: 0; }
+    .per__media { max-width: 360px; }
+  }
+</style>

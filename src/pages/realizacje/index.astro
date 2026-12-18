@@ -1,0 +1,96 @@
+---
+// Realizacje — lista z filtrem per typ kliniki (olea_architektura_strony.html, sekcja 07).
+// Filtr po stronie klienta, synchronizowany z ?typ= (linki z podstron segmentów).
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ProjectTile from '../../components/ProjectTile.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { TYP_LABEL } from '../../data/site';
+
+const all = (await getCollection('realizacje')).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
+const filters = [
+  { id: 'wszystkie', name: 'Wszystkie', count: all.length },
+  ...Object.entries(TYP_LABEL).map(([id, name]) => ({ id, name, count: all.filter((r) => r.data.typ === id).length })),
+];
+---
+<Base
+  title="Realizacje · Projekty klinik, placówek medycznych i salonów beauty · Olea Studio"
+  description="Case studies projektów klinik medycyny estetycznej, prywatnych placówek medycznych, salonów beauty, SPA i wellness: wyzwanie inwestora, decyzje projektowe i efekt dla kliniki."
+>
+  <PageHead
+    title="Nasze realizacje"
+    lead="Nie pokazujemy samych ładnych zdjęć. Przy każdym projekcie opowiadamy, z czym przyszedł klient, co zrobiliśmy i co to zmieniło."
+  />
+
+  <section class="wrap list" aria-label="Lista realizacji">
+    <div class="flt" role="group" aria-label="Filtruj według typu placówki">
+      {filters.map((f) => (
+        <button type="button" class="flt__b" data-typ={f.id} aria-pressed={f.id === 'wszystkie' ? 'true' : 'false'} disabled={f.count === 0}>
+          {f.name} <span>{f.count}</span>
+        </button>
+      ))}
+    </div>
+    <p class="visually-hidden" aria-live="polite" data-status></p>
+
+    <ul class="grid">
+      {all.map((r) => (
+        <li data-typ={r.data.typ}>
+          <ProjectTile
+            href={`/realizacje/${r.id}`}
+            type={TYP_LABEL[r.data.typ]}
+            title={`${r.data.tytul}, ${r.data.metraz} m²`}
+            challenge={r.data.wyzwanie}
+            image={r.data.zdjecie}
+            alt={r.data.zdjecieAlt}
+            example={r.data.przyklad}
+          />
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <div class="sec">
+    <CtaBand title="Twoje miejsce może być następne" text="Opowiedz nam o lokalu, zabiegach i terminie otwarcia. Na konsultacji powiemy, co z tego wynika." />
+  </div>
+</Base>
+
+<script>
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.flt__b'));
+  const items = Array.from(document.querySelectorAll<HTMLElement>('.grid > li'));
+  const status = document.querySelector<HTMLElement>('[data-status]')!;
+  const apply = (typ: string, push = true) => {
+    if (!buttons.some((b) => b.dataset.typ === typ && !b.disabled)) typ = 'wszystkie';
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.typ === typ)));
+    let shown = 0;
+    items.forEach((li) => { const on = typ === 'wszystkie' || li.dataset.typ === typ; li.hidden = !on; if (on) shown++; });
+    status.textContent = `Pokazano realizacje: ${shown}`;
+    if (push) {
+      const url = new URL(location.href);
+      typ === 'wszystkie' ? url.searchParams.delete('typ') : url.searchParams.set('typ', typ);
+      history.replaceState(null, '', url);
+    }
+  };
+  buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.typ!)));
+  apply(new URLSearchParams(location.search).get('typ') ?? 'wszystkie', false);
+</script>
+
+<style>
+  .list { padding-top: var(--s-4); }
+  .flt { display: flex; flex-wrap: wrap; gap: var(--s-1); padding-bottom: var(--s-4); border-bottom: 1px solid var(--olive); }
+  .flt__b {
+    display: inline-flex; align-items: center; gap: .55em; min-height: 44px; padding: 0 1.1em;
+    border: 1px solid var(--line-strong); border-radius: var(--radius-pill); background: none;
+    font: 500 .9375rem/1 var(--sans); color: var(--graphite); cursor: pointer;
+    transition: background-color .15s var(--ease), color .15s var(--ease), border-color .15s var(--ease);
+  }
+  .flt__b span { font-size: var(--fs-label); color: var(--brass); }
+  .flt__b:hover:not(:disabled) { border-color: var(--olive); }
+  .flt__b[aria-pressed='true'] { background: var(--olive); border-color: var(--olive); color: var(--offwhite); }
+  .flt__b[aria-pressed='true'] span { color: var(--mist); }
+  .flt__b:disabled { opacity: .45; cursor: not-allowed; }
+  .grid { list-style: none; padding: 0; margin-top: var(--s-5); display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-6) var(--s-4); }
+  .grid li[hidden] { display: none; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; gap: var(--s-5); } }
+</style>

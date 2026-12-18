@@ -1,0 +1,42 @@
+---
+// Benefits Ladder (strategia, Faza 2 & 3B): funkcjonalne → emocjonalne → tożsamościowe.
+// Szczeble rosną — układ schodkowy pokazuje kolejność, więc numeracja zbędna.
+const steps = [
+  {
+    level: 'Co dostajesz',
+    items: ['Projekt przygotowany pod uzgodnienia', 'Wnętrze ułożone pod Twoje zabiegi', 'Pełną dokumentację pod sanepid', 'Pomoc przy odbiorze', 'Harmonogram z najważniejszymi terminami', 'Kosztorys, w którym każda pozycja jest rozpisana'],
+  },
+  {
+    level: 'Jak się z tym czujesz',
+    items: ['Pewnie, bo ktoś pilnuje każdej decyzji', 'Spokojnie przed odbiorem sanepidu', 'Dumnie, bo Twoje miejsce uzasadnia cenę zabiegu', 'Lekko, bo od lokalu po odbiór masz jednego partnera'],
+  },
+  {
+    level: 'Co zyskuje Twoja marka',
+    items: ['Wnętrze, które pracuje na Twoje przychody', 'Pacjenci wracają, bo dobrze się u Ciebie czują', 'Pokazujesz, że wysoki standard i bezpieczeństwo idą w parze'],
+  },
+];
+---
+<ol class="bl">
+  {steps.map((s) => (
+    <li class="bl__step">
+      <h3 class="bl__level">{s.level}</h3>
+      <ul>{s.items.map((t) => <li>{t}</li>)}</ul>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .bl { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; gap: 0; }
+  .bl__step { border-top: 1px solid var(--olive); padding: var(--s-3) var(--s-4) var(--s-4) 0; }
+  .bl__step + .bl__step { padding-left: var(--s-4); border-left: 1px solid var(--line); }
+  .bl__step:nth-child(2) { margin-bottom: var(--s-6); }
+  .bl__step:nth-child(3) { margin-bottom: calc(var(--s-6) * 2); background: var(--olive); color: var(--mist); border-color: var(--olive); padding-right: var(--s-4); }
+  .bl__step:nth-child(3) .bl__level { color: var(--offwhite); }
+  .bl__level { font-size: var(--fs-h3); }
+  .bl__step ul { list-style: none; padding: 0; margin-top: var(--s-2); display: grid; gap: .6rem; font-size: .9375rem; }
+  @media (max-width: 900px) {
+    .bl { grid-template-columns: 1fr; }
+    .bl__step, .bl__step + .bl__step { margin: 0 !important; padding: var(--s-3) 0 var(--s-4); border-left: 0; }
+    .bl .bl__step:nth-child(3) { padding: var(--s-4) var(--s-3); margin-top: var(--s-2) !important; }
+  }
+</style>
