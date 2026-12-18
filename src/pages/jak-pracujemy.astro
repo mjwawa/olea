@@ -14,10 +14,10 @@ import { PROCES, FAQ } from '../data/oferta';
 import { SITE } from '../data/site';
 
 const rules = [
-  { t: 'Terminy znasz przed umową', d: 'Zanim cokolwiek podpiszesz, wiesz, kiedy dostaniesz koncepcję, kiedy rysunki i kiedy możesz otworzyć drzwi dla pacjentów.' },
-  { t: 'Każda złotówka rozpisana', d: 'W kosztorysie każda pozycja ma nazwę, ilość i cenę. Nie znajdziesz tam „robót dodatkowych” ani „instalacji ogółem”.' },
-  { t: 'Żadnych niespodzianek w kosztach', d: 'Jeśli coś zmienia budżet, najpierw tłumaczymy dlaczego i pokazujemy, z czego możesz wybrać. Dopiero potem cokolwiek zamawiamy.' },
-  { t: 'Zawsze wiesz, co się dzieje', d: 'Po każdym etapie dostajesz krótkie podsumowanie: co już jest, co dalej i o czym musisz zdecydować.' },
+  { t: 'Terminy znasz przed umową', d: 'Przed podpisaniem wiesz, kiedy będzie koncepcja, rysunki i otwarcie.' },
+  { t: 'Każda złotówka rozpisana', d: 'Każda pozycja kosztorysu ma nazwę, ilość i cenę. Bez „robót dodatkowych”.' },
+  { t: 'Żadnych niespodzianek w kosztach', d: 'Gdy coś zmienia budżet, najpierw tłumaczymy dlaczego i dajemy wybór.' },
+  { t: 'Zawsze wiesz, co się dzieje', d: 'Po każdym etapie krótkie podsumowanie: co jest, co dalej, co do decyzji.' },
 ];
 
 const jsonLd = {
@@ -36,14 +36,14 @@ const jsonLd = {
   <Prowadnica from=".ph__lead" fromAt="0.62 1" to=".proc__step:first-child .proc__n" toAt={0.5} dot={false} />
   <PageHead
     title="Od konsultacji do otwarcia"
-    lead="Tak wygląda praca z nami krok po kroku. Wybierasz, ile chcesz nam powierzyć, a terminy i koszty znasz, zanim cokolwiek podpiszesz."
+    lead="Praca z nami krok po kroku. Wybierasz, ile chcesz nam powierzyć, a terminy i koszty znasz przed podpisaniem umowy."
   />
 
   <section class="sec wrap" aria-labelledby="h-proces">
     <div class="split">
       <div class="split__aside">
         <h2 id="h-proces">Sześć kroków</h2>
-        <p>Zaczynamy od konsultacji. Ekspert Kliniczny jest z nami od pierwszego oglądania lokalu, a nie dopiero przy odbiorze.</p>
+        <p>Ekspert Kliniczny jest z nami od pierwszego oglądania lokalu, nie dopiero przy odbiorze.</p>
       </div>
       <ProcessSteps steps={PROCES} sketches />
     </div>
@@ -59,13 +59,15 @@ const jsonLd = {
     <ScopeMatrix />
   </section>
 
-  <section class="sec wrap" aria-labelledby="h-zasady">
-    <div class="sec__head">
-      <h2 id="h-zasady">Terminy i pieniądze bez niespodzianek</h2>
+  <section class="sec dark" aria-labelledby="h-zasady">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 id="h-zasady">Terminy i pieniądze bez niespodzianek</h2>
+      </div>
+      <ul class="rules">
+        {rules.map((r) => <li><h3>{r.t}</h3><p>{r.d}</p></li>)}
+      </ul>
     </div>
-    <ul class="rules">
-      {rules.map((r) => <li><h3>{r.t}</h3><p>{r.d}</p></li>)}
-    </ul>
   </section>
 
   <section class="sec tint" aria-labelledby="h-faq">
@@ -93,9 +95,10 @@ const jsonLd = {
   .intro { margin: calc(var(--s-3) * -1) 0 var(--s-5); max-width: 60ch; display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
 
 
-  .rules { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 var(--s-5); border-top: 1px solid var(--olive); }
-  .rules li { padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
+  .rules { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-5); }
   .rules h3 { font-size: var(--fs-h4); }
+  .sec.dark + :global(.sec.tint) { margin-top: 0; }
+  @media (max-width: 1100px) { .rules { grid-template-columns: repeat(2, 1fr); } }
   .rules p { margin-top: var(--s-1); }
 
   @media (max-width: 900px) {

@@ -4,15 +4,15 @@
 const steps = [
   {
     level: 'Co dostajesz',
-    items: ['Projekt przygotowany pod uzgodnienia', 'Wnętrze ułożone pod Twoje zabiegi', 'Pełną dokumentację pod sanepid', 'Pomoc przy odbiorze', 'Harmonogram z najważniejszymi terminami', 'Kosztorys, w którym każda pozycja jest rozpisana'],
+    items: ['Wnętrze ułożone pod Twoje zabiegi', 'Pełną dokumentację pod sanepid', 'Harmonogram i rozpisany kosztorys'],
   },
   {
     level: 'Jak się z tym czujesz',
-    items: ['Pewnie, bo ktoś pilnuje każdej decyzji', 'Spokojnie przed odbiorem sanepidu', 'Dumnie, bo Twoje miejsce uzasadnia cenę zabiegu', 'Lekko, bo od lokalu po odbiór masz jednego partnera'],
+    items: ['Spokojnie przed odbiorem', 'Pewnie, bo ktoś pilnuje każdej decyzji', 'Dumnie, bo miejsce uzasadnia cenę zabiegu'],
   },
   {
     level: 'Co zyskuje Twoja marka',
-    items: ['Wnętrze, które pracuje na Twoje przychody', 'Pacjenci wracają, bo dobrze się u Ciebie czują', 'Pokazujesz, że wysoki standard i bezpieczeństwo idą w parze'],
+    items: ['Wnętrze, które pracuje na przychody', 'Pacjenci, którzy wracają'],
   },
 ];
 ---
@@ -28,7 +28,7 @@ const steps = [
 <style>
   .bl { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; gap: 0; }
   .bl__step { border-top: 1px solid var(--olive); padding: var(--s-3) var(--s-4) var(--s-4) 0; }
-  .bl__step + .bl__step { padding-left: var(--s-4); border-left: 1px solid var(--line); }
+  .bl__step + .bl__step { padding-left: var(--s-4); }
   .bl__step:nth-child(2) { margin-bottom: var(--s-6); }
   .bl__step:nth-child(3) { margin-bottom: calc(var(--s-6) * 2); background: var(--olive); color: var(--mist); border-color: var(--olive); padding-right: var(--s-4); }
   .bl__step:nth-child(3) .bl__level { color: var(--offwhite); }

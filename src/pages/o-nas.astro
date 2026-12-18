@@ -39,11 +39,9 @@ const band = img(BAND_NEW)
   description="Olea Studio to duet: projektant i Ekspert Kliniczny z doświadczeniem operacyjnym wewnątrz klinik. Każdy projekt kliniki przechodzi przez ręce obojga."
   jsonLd={jsonLd}
 >
-  <!-- „Każdy projekt przechodzi przez ręce obojga”: linia ze wstępu rozwidla się do obu stron duetu -->
-
   <PageHead
     title="Znamy klinikę od środka. Projektujemy ją od zewnątrz"
-    lead="Olea Studio to dwie osoby. Jedna przez lata pracowała w klinikach, druga projektuje wnętrza. Każdy projekt przechodzi przez ręce obojga, zawsze."
+    lead="Olea Studio to dwie osoby: jedna latami pracowała w klinikach, druga projektuje wnętrza. Każdy projekt przechodzi przez ręce obojga."
   >
     <dl class="sides">
       <div>
@@ -60,7 +58,7 @@ const band = img(BAND_NEW)
   <section class="sec wrap">
     <Person id="ekspert" side="Od środka" role="Ekspert Kliniczny" name="Imię Nazwisko" example>
       <p class="lead">Wie, jak wygląda dzień pracy w klinice. Z doświadczenia, a nie z podręczników.</p>
-      <p>Organizacja gabinetów, praca zespołu, przygotowanie placówek do kontroli: to codzienność z wielu lat w klinikach. W Olea Studio sprawdza każdy projekt, zanim go zobaczysz, i może go zatrzymać, jeśli coś się nie zgadza.</p>
+      <p>Sprawdza każdy projekt, zanim go zobaczysz, i może go zatrzymać, jeśli coś się nie zgadza.</p>
       <div class="cv">
         <h3 class="cv__h">Doświadczenie kliniczne <Przyklad text="struktura przykładowa" /></h3>
         <ol class="cv__list" reversed>
@@ -68,42 +66,44 @@ const band = img(BAND_NEW)
             <li><span class="cv__y">{c.years}</span><span class="cv__r">{c.role}</span><span class="cv__p">{c.place}</span></li>
           ))}
         </ol>
-        <p class="cv__note">To doświadczenie z pracy w klinikach, a nie lista projektów.</p>
       </div>
     </Person>
   </section>
 
-  <section class="sec wrap">
+  <section class="sec tint">
+    <div class="wrap">
     <Person id="projektant" side="Od zewnątrz" role="Projektant" name="Imię Nazwisko" example reverse>
       <p class="lead">Projektuje wnętrza, które pacjenci rozpoznają na zdjęciach i do których chętnie wracają.</p>
-      <p>Odpowiada za pomysł na wnętrze, materiały i detale. Zaczyna od tego, co ustalamy z Ekspertem Klinicznym, więc wygląd nigdy nie przeszkadza w pracy.</p>
+      <p>Odpowiada za pomysł, materiały i detale. Zaczyna od ustaleń z Ekspertem Klinicznym, więc wygląd nie przeszkadza w pracy.</p>
       <ul class="skills">
         <li>Pomysł na wnętrze i Twoją markę w przestrzeni</li>
-        <li>Rysunki do budowy i materiały, które wytrzymają dezynfekcję</li>
-        <li>Cała wizyta pacjenta: od wejścia po wyjście</li>
+        <li>Rysunki do budowy i materiały odporne na dezynfekcję</li>
         <li>Nadzór nad budową</li>
       </ul>
     </Person>
+    </div>
   </section>
 
   <PhotoBand src={band.src} alt={band.alt} />
 
-  <section class="sec tint" aria-labelledby="h-duet">
+  <section class="sec" aria-labelledby="h-duet">
     <div class="wrap">
       <div class="sec__head">
         <h2 id="h-duet">Jak działa duet w projekcie</h2>
       </div>
-      <p class="intro">Ekspert Kliniczny nie ogląda projektu dopiero na końcu. Pracuje razem z projektantem od pierwszego dnia, a w trzech momentach projekt nie idzie dalej bez jego zgody.</p>
+      <p class="intro">Ekspert pracuje z projektantem od pierwszego dnia. W trzech momentach projekt nie idzie dalej bez jego zgody.</p>
       <DuoFlow />
     </div>
   </section>
 
-  <section class="sec wrap" aria-labelledby="h-wartosci">
-    <div class="sec__head">
-      <h2 id="h-wartosci">Nasze zasady</h2>
+  <section class="sec tint" aria-labelledby="h-wartosci">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 id="h-wartosci">Nasze zasady</h2>
+        <p class="sec__note">Pięć zasad na trudne decyzje.</p>
+      </div>
+      <Values />
     </div>
-    <p class="intro">Pięć zasad, którymi kierujemy się, gdy trzeba podjąć trudną decyzję.</p>
-    <Values />
   </section>
 
   <section class="sec wrap name" aria-labelledby="h-nazwa">
@@ -118,7 +118,7 @@ const band = img(BAND_NEW)
     <div class="name__txt">
       <h2 id="h-nazwa">Skąd nazwa Olea</h2>
       <p class="lead">Olea to łacińska nazwa drzewa oliwnego. Od tysięcy lat oliwka jest symbolem czystości, uzdrawiania i trwałego pokoju.</p>
-      <p>To dokładnie to, czego szukają pacjenci w dobrze zaprojektowanym miejscu: czystości, poczucia, że są w dobrych rękach, i spokoju. Drzewo oliwne rośnie powoli i żyje setki lat. Chcemy, żeby nasze wnętrza też służyły długo.</p>
+      <p>Drzewo oliwne rośnie powoli i żyje setki lat. Chcemy, żeby nasze wnętrza też służyły długo.</p>
       <ul class="name__sym">
         <li>Czystość</li>
         <li>Uzdrawianie</li>
@@ -133,23 +133,24 @@ const band = img(BAND_NEW)
 </Base>
 
 <style>
-  .sides { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); margin-top: var(--s-6); max-width: 56rem; border-top: 1px solid var(--olive); padding-top: var(--s-3); }
+  .sides { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); margin-top: var(--s-6); max-width: 56rem; }
   .sides dt { font-family: var(--serif); font-style: italic; font-size: 1.375rem; color: var(--brass); }
   .sides dd { margin: var(--s-1) 0 0; max-width: 40ch; }
 
   .cv { margin-top: var(--s-3); }
   .cv__h { font-size: var(--fs-h4); display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
-  .cv__list { list-style: none; padding: 0; margin-top: var(--s-2); border-top: 1px solid var(--olive); }
+  .cv__list { list-style: none; padding: 0; margin-top: var(--s-2); }
   .cv__list li { display: grid; grid-template-columns: 8rem 1fr; gap: .15rem var(--s-3); padding: .9rem 0; border-bottom: 1px solid var(--line); }
   .cv__y { grid-row: span 2; font-family: var(--serif); font-size: 1.125rem; color: var(--olive); }
   .cv__r { font-weight: 500; }
   .cv__p { font-size: var(--fs-small); }
   .cv__note { margin-top: var(--s-2); font-size: var(--fs-small); color: var(--olive); }
 
-  .skills { list-style: none; padding: 0; border-top: 1px solid var(--olive); margin-top: var(--s-1); }
-  .skills li { padding: .8rem 0; border-bottom: 1px solid var(--line); font-family: var(--serif); font-size: 1.1875rem; color: var(--olive); }
+  .skills { list-style: none; padding: 0; margin-top: var(--s-1); }
+  .skills li { padding: .35rem 0; font-family: var(--serif); font-size: 1.1875rem; color: var(--olive); }
 
   .intro { margin: calc(var(--s-3) * -1) 0 var(--s-5); max-width: 60ch; }
+  .sec.tint + :global(.sec) { padding-top: var(--s-7); }
 
   .name { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-6); align-items: start; }
   .name__fig :global(.name__tree) { max-width: 300px; margin: 0 auto -1px; }
@@ -158,9 +159,8 @@ const band = img(BAND_NEW)
   .name__lat { display: block; margin-top: var(--s-2); font-family: var(--serif); font-style: italic; font-size: 1.25rem; color: var(--brass); }
   .name__txt .lead { margin-top: var(--s-3); }
   .name__txt p + p { margin-top: var(--s-2); }
-  .name__sym { list-style: none; padding: 0; margin-top: var(--s-4); display: flex; flex-wrap: wrap; border-top: 1px solid var(--olive); }
+  .name__sym { list-style: none; padding: 0; margin-top: var(--s-4); display: flex; flex-wrap: wrap; }
   .name__sym li { padding: var(--s-2) var(--s-4) 0 0; margin-right: var(--s-4); font-family: var(--serif); font-size: var(--fs-h4); color: var(--olive); }
-  .name__sym li + li { padding-left: var(--s-4); border-left: 1px solid var(--line); }
   @media (max-width: 860px) { .name { grid-template-columns: 1fr; gap: var(--s-3); } .name__fig :global(.name__tree) { max-width: 240px; } }
   @media (max-width: 520px) { .name__sym { flex-direction: column; } .name__sym li, .name__sym li + li { padding: var(--s-1) 0; margin: 0; border-left: 0; } }
 

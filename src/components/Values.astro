@@ -39,26 +39,17 @@ const values = [
     <div class="val__row">
       <dt class="val__name">{v.name}</dt>
       <dd class="val__what">{v.what}</dd>
-      <dd class="val__test"><span>Pytamy siebie</span>{v.test}</dd>
-      <dd class="val__sounds"><span>Jak to brzmi w praktyce</span>„{v.sounds}”</dd>
+      <dd class="val__sounds">„{v.sounds}”</dd>
     </div>
   ))}
 </dl>
 
 <style>
-  .val { border-top: 1px solid var(--olive); }
-  .val__row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 4fr); gap: var(--s-1) var(--s-4); padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
-  .val__name { font-family: var(--serif); font-size: var(--fs-h4); color: var(--olive); line-height: 1.2; grid-row: span 2; }
+  /* Na sekcji mist: nazwa zasady, jedno zdanie i jak to brzmi w praktyce */
+  .val__row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 4fr); gap: var(--s-1) var(--s-5); padding: var(--s-4) 0; }
+  .val__row + .val__row { border-top: 1px solid var(--line); }
+  .val__name { font-family: var(--serif); font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); color: var(--olive); line-height: 1.15; }
   .val dd { margin: 0; }
-  .val__what { grid-column: 2; }
-  .val__test { grid-column: 2; font-size: var(--fs-small); color: var(--olive); }
-  .val__test span, .val__sounds span { display: block; font-size: var(--fs-label); font-weight: 500; color: var(--brass); margin-bottom: .2rem; font-style: normal; font-family: var(--sans); }
-  .val__test { margin-top: var(--s-1); }
-  .val__sounds { grid-column: 3; grid-row: 1 / span 2; font-family: var(--serif); font-style: italic; font-size: 1.25rem; line-height: 1.35; color: var(--olive); padding-left: var(--s-3); border-left: 1px solid var(--line); }
-  @media (max-width: 900px) {
-    .val__row { grid-template-columns: 1fr; }
-    .val__name { grid-row: auto; }
-    .val__what, .val__test, .val__sounds { grid-column: 1; grid-row: auto; }
-    .val__sounds { margin-top: var(--s-2); padding-left: var(--s-2); }
-  }
+  .val__sounds { font-family: var(--serif); font-style: italic; font-size: 1.25rem; line-height: 1.35; color: var(--olive); }
+  @media (max-width: 900px) { .val__row { grid-template-columns: 1fr; } .val__sounds { margin-top: var(--s-1); } }
 </style>

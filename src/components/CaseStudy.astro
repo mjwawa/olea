@@ -38,14 +38,14 @@ const { facts, challenge, solution, outcome, numbers = [] } = Astro.props;
 
 <style>
   .cs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: var(--s-5); align-items: start; }
-  .cs__facts { display: grid; gap: 0; align-content: start; border-top: 1px solid var(--olive); position: sticky; top: 120px; }
-  .cs__facts div { padding: .85rem 0; border-bottom: 1px solid var(--line); display: grid; gap: .15rem; }
+  .cs__facts { display: grid; gap: 0; align-content: start; position: sticky; top: 120px; }
+  .cs__facts div { padding: .6rem 0; display: grid; gap: .15rem; }
   .cs__facts dt { font-size: var(--fs-label); color: var(--brass); font-weight: 500; }
   .cs__facts dd { margin: 0; font-family: var(--serif); font-size: 1.3125rem; color: var(--olive); }
   .cs__story { display: grid; gap: var(--s-6); }
   .cs__h { font-size: var(--fs-h3); margin-bottom: var(--s-3); }
-  .cs__dec { list-style: none; padding: 0; border-top: 1px solid var(--olive); }
-  .cs__dec li { display: grid; gap: .35rem; padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
+  .cs__dec { list-style: none; padding: 0; }
+  .cs__dec li { display: grid; gap: .35rem; padding: var(--s-2) 0 var(--s-3); }
   .cs__dec h3 { font-size: var(--fs-h4); }
   .cs__dec p { font-size: 1rem; }
   .cs__dec p span { font-weight: 600; color: var(--olive); }

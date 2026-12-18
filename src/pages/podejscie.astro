@@ -3,12 +3,9 @@
 // Kotwice filarów muszą zgadzać się z linkami w components/Pillars.astro.
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import Claim from '../components/Claim.astro';
 import PillarSection from '../components/PillarSection.astro';
 import PatientPath from '../components/PatientPath.astro';
 import BenefitsLadder from '../components/BenefitsLadder.astro';
-import Przyklad from '../components/Przyklad.astro';
-import Button from '../components/Button.astro';
 import CtaBand from '../components/CtaBand.astro';
 import RzutGabinet from '../components/rysunki/RzutGabinet.astro';
 import Fig from '../components/Fig.astro';
@@ -31,13 +28,10 @@ const jsonLd = {
   description="Trzy filary projektu kliniki: gotowość operacyjna, spokój formalny przy odbiorze sanepidu i zaprojektowana ścieżka pacjenta. Designed by Artists, Verified by Practitioners."
   jsonLd={jsonLd}
 >
-  <!-- Wstęp rozgałęzia się do trzech filarów -->
-
   <PageHead
     title="Zaczynamy od tego, jak pracujesz"
-    lead="Zanim zaprojektujemy wnętrze, chcemy wiedzieć, jakie robisz zabiegi, czego wymaga sanepid i co czuje pacjent w poczekalni. Znamy to z praktyki, bo jedno z nas latami pracowało w klinikach."
+    lead="Zanim narysujemy wnętrze, pytamy o zabiegi, przepisy i pacjenta. Znamy to z praktyki, bo jedno z nas latami pracowało w klinikach."
   >
-    <Claim class="ph-claim" />
     <nav class="jump" aria-label="Filary">
       <a href="#operational-ready">Wygodna praca</a>
       <a href="#regulatory-peace-of-mind">Spokojny odbiór</a>
@@ -47,89 +41,72 @@ const jsonLd = {
 
   <PhotoBand src="/img/strona/korytarz-2000.webp" alt="Wizualizacja: korytarz kliniki z dębowymi drzwiami i oliwkową niszą" />
 
-  <div class="wrap">
-    <PillarSection
+  <PillarSection
       id="operational-ready"
       pl="Wygodna praca"
-      lead="Najpierw ustalamy, jak przebiega każdy zabieg, a dopiero potem rysujemy gabinet. Problemy rozwiązujemy na papierze, a nie na budowie."
+      lead="Najpierw ustalamy, jak przebiega zabieg, potem rysujemy gabinet. Problemy rozwiązujemy na papierze, nie na budowie."
       question="Gdzie w tym projekcie stanie laser i skąd weźmie zasilanie?"
-      answer="Pokażemy to na rysunku z wymiarami i gniazdkami, zanim zobaczysz pierwszą wizualizację."
+      answer="Pokażemy to na rysunku z wymiarami, zanim zobaczysz wizualizację."
     >
       <div class="pil-figs">
         <figure class="pil-fig"><RzutGabinet /><figcaption>Rzut: laser obok fotela, umywalka po stronie lekarza i wymiar miejsca do pracy.</figcaption></figure>
         <Fig src="/img/realizacje/przyklad-klinika-estetyczna/glowne-2000.webp" alt="Wizualizacja: gabinet zabiegowy z laserem obok fotela" caption="Ten sam gabinet na wizualizacji." />
       </div>
       <ul class="does">
-        <li><h3>Rozmowa o zabiegach</h3><p>Pytamy o każdy zabieg: ile trwa, na jakim sprzęcie, kto asystuje i jak wygląda sprzątanie. Z tych odpowiedzi powstaje układ gabinetu.</p></li>
-        <li><h3>Kto, gdzie i kiedy chodzi</h3><p>Rysujemy osobno drogę pacjenta, zespołu, czystych i zużytych materiałów. Tam, gdzie się krzyżują, coś trzeba poprawić.</p></li>
-        <li><h3>Najpierw sprzęt, potem wystrój</h3><p>Prąd, wentylację i miejsce na konkretne urządzenia ustalamy przed projektem wnętrza, a nie po nim.</p></li>
-        <li><h3>Gotowe na kolejne miejsca</h3><p>Jeśli planujesz kolejne placówki, spisujemy rozwiązania jako Twój standard. Następnej nie projektujemy od zera.</p></li>
+        <li><h3>Rozmowa o zabiegach</h3><p>Ile trwa, na jakim sprzęcie, kto asystuje. Z tego powstaje układ gabinetu.</p></li>
+        <li><h3>Najpierw sprzęt, potem wystrój</h3><p>Prąd, wentylację i miejsce na urządzenia ustalamy przed projektem wnętrza.</p></li>
       </ul>
     </PillarSection>
 
     <PillarSection
       id="regulatory-peace-of-mind"
       pl="Spokojny odbiór"
-      lead="Przepisy sanepidu uwzględniamy od pierwszego szkicu, a nie tuż przed odbiorem. Pacjent ich nie zauważy, a inspektor znajdzie wszystko, czego szuka."
+      tone="mist"
+      lead="Przepisy są w projekcie od pierwszego szkicu. Pacjent ich nie zauważy, inspektor znajdzie wszystko, czego szuka."
       question="Kto odpowiada za uzgodnienia z sanepidem?"
-      answer="Dokumentację pod sanepid przygotowujemy zawsze. Uzgodnienia i odbiór możemy też załatwić za Ciebie, w wariancie pod klucz albo jako dodatkową usługę. Nie zostawiamy Cię z teczką papierów i listą urzędów."
+      answer="Dokumentację przygotowujemy zawsze. Uzgodnienia i odbiór możemy załatwić za Ciebie."
     >
       <div class="pil-figs">
         <figure class="pil-fig"><RzutStrefy /><figcaption>Rzut: brudna strefa (kreskowana) i czysta, rozdzielone okienkiem. Narzędzia krążą tylko w jedną stronę.</figcaption></figure>
         <Fig src="/img/strona/sterylizacja-2000.webp" alt="Wizualizacja: sterylizatornia z autoklawem i oknem podawczym" caption="Sterylizacja z okienkiem, która nie wygląda jak w szpitalu." />
       </div>
       <ul class="does">
-        <li><h3>Przepisy na start</h3><p>Zanim powstanie pierwszy szkic, sprawdzamy, czego wymagają przepisy przy Twoich zabiegach: strefy, sterylizacja, odpady, wentylacja.</p></li>
-        <li><h3>Zgodnie z przepisami, ale bez szpitala</h3><p>Materiał, który łatwo umyć, nie musi wyglądać szpitalnie. Wybieramy takie, które wytrzymają dezynfekcję i dobrze wyglądają.</p></li>
+        <li><h3>Przepisy na start</h3><p>Strefy, sterylizacja, odpady i wentylacja sprawdzone przed pierwszym szkicem.</p></li>
+        <li><h3>Zgodnie z przepisami, ale bez szpitala</h3><p>Materiały, które wytrzymają dezynfekcję i nadal dobrze wyglądają.</p></li>
       </ul>
-      <div class="scope">
-        <h3 class="scope__h">Co obejmuje projekt <Przyklad text="zakres do potwierdzenia w ofercie" /></h3>
-        <ul>
-          <li>Projekt przygotowany pod uzgodnienia: sanepid, straż pożarna, nadzór budowlany</li>
-          <li>Pełna dokumentacja pod sanepid</li>
-          <li>Harmonogram z najważniejszymi terminami</li>
-          <li>Kosztorys, w którym każda pozycja jest rozpisana</li>
-        </ul>
-        <p class="scope__more">Załatwienie uzgodnień i odbioru: w wariancie pod klucz albo jako dodatkowa usługa. <a href="/jak-pracujemy#h-zakres">Porównaj warianty</a></p>
-      </div>
+      <p class="more"><a href="/jak-pracujemy#h-zakres">Co dokładnie obejmuje projekt</a></p>
     </PillarSection>
 
     <PillarSection
       id="patient-experience-engineering"
       pl="Pacjent, który wraca"
-      lead="Projektujemy całą wizytę, nie tylko gabinet. Pacjent decyduje, czy wróci, zanim jeszcze usiądzie na fotelu."
+      lead="Projektujemy całą wizytę, nie tylko gabinet. Pacjent decyduje, czy wróci, zanim usiądzie na fotelu."
       question="Jak pacjent po zabiegu wyjdzie, nie mijając pełnej poczekalni?"
-      answer="Projektujemy osobne wyjście albo miejsce, w którym może spokojnie dojść do siebie."
+      answer="Osobnym wyjściem albo przez miejsce, w którym dojdzie do siebie."
     >
       <div class="pil-figs">
         <figure class="pil-fig"><RzutSciezkaMini /><figcaption>Rzut: droga pacjenta od wejścia przez recepcję i poczekalnię do gabinetu, a po zabiegu osobnym wyjściem.</figcaption></figure>
         <Fig src="/img/strona/poczekalnia-2000.webp" alt="Wizualizacja: osłonięte miejsce w poczekalni, bez widoku na gabinety" caption="Miejsce do czekania, z którego nie widać gabinetu." />
       </div>
       <ul class="does">
-        <li><h3>Pierwsze wrażenie od drzwi</h3><p>Wejście, recepcja i poczekalnia mówią pacjentowi, że trafił w dobre ręce, zanim ktokolwiek się odezwie.</p></li>
-        <li><h3>Prywatność w poczekalni</h3><p>Miejsca do czekania układamy tak, żeby nie było z nich widać gabinetów ani innych pacjentów.</p></li>
-        <li><h3>Spokojne wyjście po zabiegu</h3><p>Po zabiegu pacjent wychodzi osobną drogą albo ma gdzie dojść do siebie, zamiast przechodzić przez pełną poczekalnię.</p></li>
-        <li><h3>Cisza, światło i powietrze</h3><p>Planujemy akustykę, oświetlenie i wentylację tak, żeby w gabinecie było spokojnie i przyjemnie, a nie szpitalnie.</p></li>
+        <li><h3>Prywatność w poczekalni</h3><p>Z miejsc do czekania nie widać gabinetów ani innych pacjentów.</p></li>
+        <li><h3>Cisza, światło i powietrze</h3><p>Akustyka, oświetlenie i wentylacja, dzięki którym nie jest szpitalnie.</p></li>
       </ul>
     </PillarSection>
-  </div>
 
   <section class="wrap path-wrap" aria-label="Ścieżka pacjenta">
-    <figure class="path-plan"><RzutSciezka /><figcaption>Przykładowy rzut kliniki. Numery to kolejne etapy wizyty opisane poniżej. Po zabiegu pacjent wychodzi inną drogą, nie przez poczekalnię.</figcaption></figure>
+    <figure class="path-plan"><RzutSciezka /><figcaption>Przykładowy rzut kliniki. Numery to kolejne etapy wizyty.</figcaption></figure>
     <PatientPath />
   </section>
 
-  <section class="sec wrap" aria-labelledby="h-korzysci">
-    <div class="sec__head">
-      <h2 id="h-korzysci">Co z tego masz</h2>
+  <section class="sec tint" aria-labelledby="h-korzysci">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 id="h-korzysci">Co z tego masz</h2>
+        <a class="sec__link" href="/realizacje">Zobacz realizacje</a>
+      </div>
+      <BenefitsLadder />
     </div>
-    <BenefitsLadder />
-  </section>
-
-  <section class="sec wrap proof">
-    <h2>Zobacz, jak to wygląda w realizacji</h2>
-    <p>Przy każdym projekcie opowiadamy, z czym przyszedł klient, co zrobiliśmy i co to zmieniło.</p>
-    <Button href="/realizacje" variant="secondary">Zobacz realizacje</Button>
   </section>
 
   <div class="sec">
@@ -138,35 +115,26 @@ const jsonLd = {
 </Base>
 
 <style>
-  :global(.claim.ph-claim) { margin-top: var(--s-4); font-size: 1.375rem; line-height: 1.35; color: var(--olive); }
-  .jump { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: var(--s-6); border-top: 1px solid var(--olive); }
-  .jump a { padding: var(--s-2) var(--s-3) var(--s-2) 0; text-decoration: none; color: var(--olive); font-family: var(--serif); font-size: 1.3125rem; line-height: 1.2; }
-  .jump a + a { padding-left: var(--s-3); border-left: 1px solid var(--line); }
-  .jump a:hover { background: var(--mist-40); }
+  .jump { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin-top: var(--s-5); }
+  .jump a { text-decoration: none; color: var(--olive); font-family: var(--serif); font-size: 1.375rem; line-height: 1.2; display: inline-flex; gap: .5rem; align-items: baseline; }
+  .jump a::after { content: '↓'; font-family: var(--sans); font-size: .9rem; color: var(--brass); transition: transform .3s var(--ease); }
+  .jump a:hover::after { transform: translateY(3px); }
 
   .does { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); }
   .does h3 { font-size: var(--fs-h4); }
   .does p { margin-top: var(--s-1); font-size: 1rem; }
+  .more { font-weight: 500; }
 
-  .scope { background: var(--mist-40); padding: var(--s-4); }
-  .scope__h { font-size: var(--fs-h4); display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
-  .scope ul { margin-top: var(--s-2); padding-left: 1.1em; display: grid; gap: .5rem; }
-  .scope li::marker { color: var(--brass); }
-  .scope__more { margin-top: var(--s-2); font-size: var(--fs-small); }
-
-  .path-wrap { padding-top: var(--s-5); }
-  .path-plan { margin: 0 0 var(--s-5); max-width: 860px; }
+  .path-wrap { padding-bottom: var(--s-7); }
+  :global(#patient-experience-engineering) { padding-bottom: var(--s-5); }
+  .path-wrap + :global(.sec.tint) { margin-top: 0; }
+  .path-plan { margin: 0 0 var(--s-6); max-width: 680px; }
   .pil-figs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); align-items: start; }
   .pil-fig { margin: 0; max-width: 420px; }
-  @media (max-width: 600px) { .pil-figs { grid-template-columns: 1fr; } }
   .pil-fig figcaption, .path-plan figcaption { margin-top: var(--s-1); font-size: var(--fs-small); color: var(--olive); max-width: 60ch; }
 
-  .proof { display: grid; justify-items: start; gap: var(--s-2); }
-  .proof p { margin-bottom: var(--s-2); }
-
   @media (max-width: 760px) {
-    .jump { grid-template-columns: 1fr; }
-    .jump a, .jump a + a { padding: var(--s-2) 0; border-left: 0; border-bottom: 1px solid var(--line); }
-    .does { grid-template-columns: 1fr; }
+    .does, .pil-figs { grid-template-columns: 1fr; }
+    .path-wrap { padding-bottom: var(--s-6); }
   }
 </style>

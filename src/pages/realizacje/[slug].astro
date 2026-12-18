@@ -90,13 +90,13 @@ const jsonLd = {
   </section>
 
   {d.referencja && (
-    <section class="sec wrap" aria-label="Referencja klienta">
-      <Quote quote={`„${d.referencja.cytat}”`} name={d.referencja.autor} role={d.referencja.rola} />
+    <section class="sec wrap ref" aria-label="Referencja klienta">
+      <Quote quote={`„${d.referencja.cytat}”`} name={d.referencja.autor} role={d.referencja.rola} big />
     </section>
   )}
 
   {related.length > 0 && (
-    <section class="sec wrap" aria-labelledby="h-rel">
+    <section class="sec tint" aria-labelledby="h-rel"><div class="wrap">
       <div class="sec__head">
         <h2 id="h-rel">Inne realizacje</h2>
         <a class="sec__link" href={`/${segment.slug}`}>Jak projektujemy: {segment.navInline}</a>
@@ -114,7 +114,7 @@ const jsonLd = {
           />
         ))}
       </div>
-    </section>
+    </div></section>
   )}
 
   <div class="sec">
@@ -131,6 +131,7 @@ const jsonLd = {
   .head__lead { margin-top: var(--s-3); max-width: 46ch; }
   .hero-img { margin-top: var(--s-5); }
   .hero-img__box { border-radius: var(--radius); }
+  .ref { display: grid; justify-items: center; text-align: center; }
   .hero-img img, .hero-img__ph { display: block; width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border-radius: var(--radius); }
   .sub-h { font-size: var(--fs-h3); margin-bottom: var(--s-3); }
   .rel { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-4); }

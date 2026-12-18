@@ -2,11 +2,11 @@
 // Ścieżka pacjenta: pięć przystanków od progu do wyjścia — realna sekwencja.
 // Na desktopie linia pozioma jak trasa na rzucie, na mobile pionowa.
 const stops = [
-  { name: 'Wejście', design: 'Łatwo trafić, drzwi widać z ulicy, a pierwsze wrażenie robi się już na progu.', feel: 'Wiem, że jestem we właściwym miejscu.' },
-  { name: 'Recepcja', design: 'Rozmowa i płatność bez świadków. Recepcja nie stoi przy samym wejściu ani w poczekalni.', feel: 'Nikt nie słyszy, z czym przychodzę.' },
-  { name: 'Oczekiwanie', design: 'Dobre światło, cisza i brak widoku na gabinety. Każda minuta czekania to więcej stresu, więc o to dbamy.', feel: 'Mogę spokojnie poczekać.' },
-  { name: 'Gabinet', design: 'Fotel ustawiony tak, żeby pacjent widział lekarza, a nie drzwi. Miejsce na rzeczy i na przebranie się.', feel: 'Ktoś pomyślał o mnie, nie tylko o zabiegu.' },
-  { name: 'Wyjście', design: 'Osobna droga po zabiegu, bez przechodzenia przez pełną poczekalnię. Kolejną wizytę umawia się po drodze.', feel: 'Chcę tu wrócić.' },
+  { name: 'Wejście', design: 'Drzwi widać z ulicy, wrażenie robi już próg.', feel: 'Wiem, że jestem we właściwym miejscu.' },
+  { name: 'Recepcja', design: 'Rozmowa i płatność bez świadków.', feel: 'Nikt nie słyszy, z czym przychodzę.' },
+  { name: 'Oczekiwanie', design: 'Światło, cisza i brak widoku na gabinety.', feel: 'Mogę spokojnie poczekać.' },
+  { name: 'Gabinet', design: 'Pacjent widzi lekarza, nie drzwi.', feel: 'Ktoś pomyślał o mnie, nie tylko o zabiegu.' },
+  { name: 'Wyjście', design: 'Osobna droga, bez pełnej poczekalni.', feel: 'Chcę tu wrócić.' },
 ];
 ---
 <ol class="pp">
@@ -22,7 +22,7 @@ const stops = [
 
 <style>
   .pp { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--s-3); position: relative; }
-  .pp::before { content: ''; position: absolute; left: 22px; right: 22px; top: 22px; height: 0; border-top: 1px dashed var(--olive); }
+  .pp::before { content: ''; position: absolute; left: 22px; right: 22px; top: 22px; height: 0; border-top: 1px dashed rgb(31 61 46 / .35); }
   .pp__stop { position: relative; display: flex; flex-direction: column; }
   .pp__dot {
     width: 44px; height: 44px; border-radius: var(--radius-pill);
@@ -32,7 +32,7 @@ const stops = [
   .pp__stop:last-child .pp__dot { background: var(--brass); }
   .pp__name { margin-top: var(--s-2); font-size: var(--fs-h4); }
   .pp__design { margin-top: var(--s-1); font-size: .9375rem; flex: 1; }
-  .pp__feel { margin-top: var(--s-2); font-family: var(--serif); font-style: italic; font-size: 1.125rem; line-height: 1.3; color: var(--olive); padding-top: var(--s-1); border-top: 1px solid var(--line); }
+  .pp__feel { margin-top: var(--s-2); font-family: var(--serif); font-style: italic; font-size: 1.125rem; line-height: 1.3; color: var(--olive); }
   @media (max-width: 1000px) {
     .pp { grid-template-columns: 1fr; gap: 0; }
     .pp::before { left: 21px; right: auto; top: 22px; bottom: 22px; height: auto; border-top: 0; border-left: 1px dashed var(--olive); }

@@ -1,37 +1,40 @@
 ---
-// Sekcja filaru USP na /podejscie: lewa kolumna przyklejona (nazwa + teza), prawa — treść.
-// Każdy filar kończy się pytaniem, którym klient może nas sprawdzić przed podpisaniem umowy.
-interface Props { id: string; pl: string; lead: string; question: string; answer: string }
-const { id, pl, lead, question, answer } = Astro.props;
+// Sekcja filaru USP na /podejscie: pełna szerokość z tłem (jasne / mist na zmianę),
+// lewa kolumna przyklejona (nazwa + teza), prawa — treść.
+// Każdy filar kończy się pytaniem, którym klient może nas sprawdzić na konsultacji.
+interface Props { id: string; pl: string; lead: string; question: string; answer: string; tone?: 'light' | 'mist' }
+const { id, pl, lead, question, answer, tone = 'light' } = Astro.props;
 ---
-<section class="pil-s" id={id} aria-labelledby={`${id}-h`}>
-  <div class="pil-s__aside">
-    <h2 id={`${id}-h`}>{pl}</h2>
-    <p class="lead pil-s__lead">{lead}</p>
-  </div>
-  <div class="pil-s__body">
-    <slot />
-    <div class="pil-s__check">
-      <p class="pil-s__qlabel">Zapytaj nas o to na konsultacji</p>
-      <p class="pil-s__q">„{question}”</p>
-      <p class="pil-s__a">{answer}</p>
+<section class:list={['pil-s', { tint: tone === 'mist' }]} id={id} aria-labelledby={`${id}-h`}>
+  <div class="wrap pil-s__in">
+    <div class="pil-s__aside">
+      <h2 id={`${id}-h`}>{pl}</h2>
+      <p class="lead pil-s__lead">{lead}</p>
+    </div>
+    <div class="pil-s__body">
+      <slot />
+      <div class="pil-s__check">
+        <p class="pil-s__qlabel">Zapytaj nas na konsultacji</p>
+        <p class="pil-s__q">„{question}”</p>
+        <p class="pil-s__a">{answer}</p>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-  .pil-s { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-6); align-items: start; padding-top: var(--s-7); scroll-margin-top: 90px; }
+  .pil-s { padding-block: var(--s-7); scroll-margin-top: 70px; }
+  .pil-s.tint { background: var(--mist); }
+  .pil-s__in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-6); align-items: start; }
   .pil-s__aside { position: sticky; top: 120px; }
-  /* krótka mosiężna kreska pod nazwą filaru (ten sam akcent co nad cytatami i hasłem w hero) */
-  .pil-s__aside h2::after { content: ''; display: block; width: 48px; height: 2px; margin-top: var(--s-2); background: var(--rys-acc); }
   .pil-s__lead { margin-top: var(--s-3); }
   .pil-s__body { display: grid; gap: var(--s-5); padding-top: var(--s-1); }
-  .pil-s__check { border-left: 2px solid var(--olive); padding: var(--s-1) 0 var(--s-1) var(--s-4); }
-  .pil-s__qlabel { font-size: var(--fs-small); font-weight: 600; color: var(--olive); }
-  .pil-s__q { margin-top: var(--s-1); font-family: var(--serif); font-style: italic; font-size: 1.5rem; line-height: 1.3; color: var(--olive); }
+  .pil-s__qlabel { font-size: var(--fs-small); font-weight: 500; color: var(--brass); }
+  .pil-s__q { margin-top: var(--s-1); font-family: var(--serif); font-style: italic; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.25; color: var(--olive); max-width: 30ch; }
   .pil-s__a { margin-top: var(--s-2); }
   @media (max-width: 900px) {
-    .pil-s { grid-template-columns: 1fr; gap: var(--s-4); padding-top: var(--s-6); }
+    .pil-s { padding-block: var(--s-6); }
+    .pil-s__in { grid-template-columns: 1fr; gap: var(--s-4); }
     .pil-s__aside { position: static; }
   }
 </style>
