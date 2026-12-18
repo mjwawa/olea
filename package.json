@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@fontsource/cardo": "^5.3.0",
-    "@fontsource/inter": "^5.3.0",
+    "@fontsource/instrument-sans": "^5.3.1",
     "astro": "^5.18.2"
   }
 }
